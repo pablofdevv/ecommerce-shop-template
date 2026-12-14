@@ -11,4 +11,5 @@ paths = [
 ]
 regexes = [
   '''EcommerceShop123''', # the public password of the seed users
+  '''Linkedin\d+Icon''', # Hugeicons icon name, not a LinkedIn client id
 ]
