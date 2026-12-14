@@ -28,8 +28,7 @@
   align-items: center;
   gap: 24px;
   padding: 14px 0;
-  margin-bottom: 40px;
-  border-block: 1px solid var(--color-border);
+  margin-bottom: 32px;
 }
 
 .toolbar p {
