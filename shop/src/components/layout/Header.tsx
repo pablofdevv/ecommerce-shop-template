@@ -68,7 +68,7 @@ export function Header() {
                 aria-expanded={isAccountOpen}
                 onClick={() => setIsAccountOpen(!isAccountOpen)}
               >
-                <Icon icon={UserCheck01Icon} size={22} />
+                <Icon icon={UserCheck01Icon} size={20} />
                 {user && <span className={styles.accountName}>{user.name}</span>}
               </button>
               {isAccountOpen && (
@@ -101,7 +101,7 @@ export function Header() {
             </div>
           ) : (
             <NavLink to="/login" aria-label="Iniciar sesión">
-              <Icon icon={UserIcon} size={22} />
+              <Icon icon={UserIcon} size={20} />
             </NavLink>
           )}
           <button
@@ -111,7 +111,7 @@ export function Header() {
             className={isSearchOpen ? styles.searchActive : undefined}
             onClick={() => setIsSearchOpen(!isSearchOpen)}
           >
-            <Icon icon={Search01Icon} size={22} />
+            <Icon icon={Search01Icon} size={20} />
           </button>
           <Link
             to="/cart"
@@ -124,7 +124,7 @@ export function Header() {
               setIsCartOpen(true);
             }}
           >
-            <Icon icon={ShoppingCart01Icon} size={22} />
+            <Icon icon={ShoppingCart01Icon} size={20} />
             {cartCount > 0 && (
               <span className={styles.badge}>
                 <RollingNumber value={cartCount} />
