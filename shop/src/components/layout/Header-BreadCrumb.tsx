@@ -1,5 +1,4 @@
 import { Link } from "react-router";
-import logo from "../../assets/images/logo.png";
 import styles from "./Header-BreadCrumb.module.css";
 
 type HeaderBreadcrumbProps = {
@@ -10,7 +9,6 @@ type HeaderBreadcrumbProps = {
 export function HeaderBreadcrumb({ title, breadcrumbs }: HeaderBreadcrumbProps) {
   return (
     <div className={styles.banner}>
-      <img className={styles.logo} src={logo} alt="" />
       <h1>{title}</h1>
       <nav aria-label="Ruta de navegación">
         <ol className={styles.breadcrumbs}>

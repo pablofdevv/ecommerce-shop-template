@@ -4,7 +4,6 @@ import { useAppSelector } from "../../app/hooks";
 import { selectCartCount } from "../../features/cart/cartSlice";
 import { useAccountSession } from "../../features/auth/useAccountSession";
 import { SearchBar } from "../../features/catalog/SearchBar";
-import logo from "../../assets/images/logo.png";
 import userIcon from "../../assets/icons/user.svg";
 import userSignedInIcon from "../../assets/icons/user-signed-in.svg";
 import boxIcon from "../../assets/icons/box.svg";
@@ -42,7 +41,6 @@ export function Header() {
     <>
       <header className={styles.header}>
         <Link to="/" className={styles.logo}>
-          <img src={logo} alt="" />
           Ecommerce Shop
         </Link>
 

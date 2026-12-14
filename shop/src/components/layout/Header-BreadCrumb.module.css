@@ -1,20 +1,13 @@
 .banner {
   display: grid;
-  min-height: 250px;
+  min-height: 140px;
   place-content: center;
   justify-items: center;
   gap: 8px;
   padding: 24px;
-  background:
-    linear-gradient(rgb(255 255 255 / 45%), rgb(255 255 255 / 45%)),
-    url("../../assets/images/page-banner.jpg") center / cover no-repeat;
+  background: var(--color-soft);
   text-align: center;
   margin: -24px calc(50% - 50vw) 0;
-}
-
-.logo {
-  display: block;
-  width: 48px;
 }
 
 .banner h1 {

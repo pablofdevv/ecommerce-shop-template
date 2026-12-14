@@ -63,7 +63,7 @@ main:has(> .checkout) {
   margin: 32px auto 0;
   padding: 14px;
   border: none;
-  border-radius: 8px;
+  border-radius: 0;
   background: var(--color-primary);
   color: #fff;
   font: inherit;

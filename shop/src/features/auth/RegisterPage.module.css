@@ -74,7 +74,7 @@
   font: inherit;
   font-size: 16px; /* 16px: iPhone does not zoom when you type */
   border: 1px solid var(--color-border);
-  border-radius: var(--radius);
+  border-radius: 0;
 }
 
 .field input::placeholder {
@@ -84,7 +84,8 @@
 .field input:focus {
   outline: none;
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(184, 142, 47, 0.15);
+  outline: 2px solid var(--color-primary);
+  outline-offset: 0;
 }
 
 /* The eye button sits inside the password input, on the right */
@@ -139,7 +140,7 @@
   color: #ffffff;
   background: var(--color-primary);
   border: none;
-  border-radius: var(--radius);
+  border-radius: 0;
   cursor: pointer;
 }
 
@@ -177,7 +178,7 @@
   height: 72px;
   margin-bottom: 8px;
   background: var(--color-soft);
-  border-radius: 50%;
+  border-radius: 0;
 }
 
 .doneIcon img {
@@ -222,7 +223,7 @@
   font-weight: 500;
   color: #ffffff;
   background: var(--color-primary);
-  border-radius: var(--radius);
+  border-radius: 0;
 }
 
 @media (--tablet) {
@@ -262,13 +263,10 @@
     min-height: 100vh;
   }
 
-  /* White fade on the left so the texts can be read over the plant */
   .side {
     display: block;
     padding: 48px 56px;
-    background:
-      linear-gradient(to right, rgba(255, 255, 255, 0.95) 50%, rgba(255, 255, 255, 0) 85%),
-      url("../../assets/images/hero.jpg") center / cover no-repeat;
+    background: var(--color-soft);
   }
 
   .sideIntro {
@@ -313,7 +311,7 @@
     width: 52px;
     height: 52px;
     background: var(--color-soft);
-    border-radius: 50%;
+    border-radius: 0;
   }
 
   .icon img {

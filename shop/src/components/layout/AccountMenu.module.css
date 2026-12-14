@@ -1,6 +1,6 @@
 .menu {
   padding: 1rem;
-  border-radius: var(--radius);
+  border-radius: 0;
   background: color-mix(in srgb, var(--color-soft) 64%, var(--color-bg));
 }
 
@@ -16,7 +16,7 @@
   flex: 0 0 2.75rem;
   aspect-ratio: 1;
   place-items: center;
-  border-radius: 50%;
+  border-radius: 0;
   background: color-mix(in srgb, var(--color-text) 8%, var(--color-soft));
   font-weight: 600;
   text-transform: uppercase;
@@ -49,7 +49,7 @@
   min-height: 2.75rem;
   padding: 0.5rem 0.75rem;
   border: 0;
-  border-radius: var(--radius);
+  border-radius: 0;
   background: transparent;
   color: inherit;
   font: inherit;

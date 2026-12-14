@@ -3,14 +3,14 @@
 
 /* Basic colors of the Ecommerce Shop design. Use them with var(--color-primary) */
 :root {
-  --color-primary: #b88e2f; /* Ecommerce Shop gold */
-  --color-text: #333333;
-  --color-muted: #9f9f9f;
+  --color-primary: #111111; /* the only accent: black */
+  --color-text: #111111;
+  --color-muted: #737373;
   --color-bg: #ffffff;
-  --color-soft: #f9f1e7;
-  --color-error: #e97171;
-  --color-border: #e5e7eb; /* lines of boxes, inputs and tables */
-  --radius: 8px; /* rounded corners of boxes, inputs and buttons */
+  --color-soft: #f5f5f5;
+  --color-error: #c0362c;
+  --color-border: #e5e5e5; /* hairlines of boxes, inputs and tables */
+  --radius: 0; /* square corners everywhere */
   --max-width-content: 1200px; /* widest the page content can be */
 }
 
@@ -29,7 +29,9 @@
 }
 
 body {
-  font-family: Poppins, system-ui, sans-serif;
+  font-family: "Hanken Grotesk", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.005em;
   line-height: 1.5;
   color: var(--color-text);
   background: var(--color-bg);

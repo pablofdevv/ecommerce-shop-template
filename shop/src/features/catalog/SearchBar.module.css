@@ -21,7 +21,7 @@
   gap: 8px;
   padding: 6px 8px;
   border: 1px solid #d9d0c2;
-  border-radius: var(--radius);
+  border-radius: 0;
   background: var(--color-bg);
 }
 
@@ -83,7 +83,7 @@
 .clear {
   width: 28px;
   height: 28px;
-  border-radius: 50%;
+  border-radius: 0;
   background: none;
   color: #555;
 }

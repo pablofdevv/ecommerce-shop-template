@@ -11,10 +11,10 @@
   width: 56px;
   height: 56px;
   border: none;
-  border-radius: 50%;
+  border-radius: 0;
   background: var(--color-primary);
   color: #fff;
-  box-shadow: 0 6px 20px rgb(0 0 0 / 25%);
+  border: 1px solid var(--color-border);
   cursor: pointer;
 }
 
@@ -59,7 +59,7 @@
   width: 36px;
   height: 36px;
   border: none;
-  border-radius: 50%;
+  border-radius: 0;
   background: rgb(255 255 255 / 20%);
   color: #fff;
   font-size: 16px;
@@ -83,8 +83,8 @@
     inset: auto 24px 24px auto;
     width: 380px;
     height: min(600px, calc(100vh - 48px));
-    border-radius: 12px;
+    border-radius: 0;
     overflow: hidden;
-    box-shadow: 0 12px 40px rgb(0 0 0 / 25%);
+    border: 1px solid var(--color-border);
   }
 }

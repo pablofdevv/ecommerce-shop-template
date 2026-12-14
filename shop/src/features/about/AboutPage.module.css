@@ -21,7 +21,7 @@
   list-style: none;
   text-align: center;
   background: var(--color-soft);
-  border-radius: var(--radius);
+  border-radius: 0;
 }
 
 .facts strong {

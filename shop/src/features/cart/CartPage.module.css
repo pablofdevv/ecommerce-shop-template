@@ -64,7 +64,7 @@
 }
 
 .specsProduct {
-  background-color: #f9f1e7;
+  background-color: var(--color-soft);
   display: none;
 }
 
@@ -72,13 +72,13 @@
   width: 72px;
   height: 72px;
   object-fit: cover;
-  background-color: #f9f1e7;
-  border-radius: 20%;
+  background-color: var(--color-soft);
+  border-radius: 0;
 }
 
 .cartTotal {
   position: static;
-  background-color: #f9f1e7;
+  background-color: var(--color-soft);
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -99,7 +99,7 @@
   height: 32px;
   text-align: center;
   border: 1px solid var(--color-muted);
-  border-radius: 5px;
+  border-radius: 0;
 }
 
 .removeButton {
@@ -114,7 +114,7 @@
   width: 100%;
   font-size: 20px;
   border: 1px solid #000;
-  border-radius: 15px;
+  border-radius: 0;
   background: transparent;
   cursor: pointer;
 }
