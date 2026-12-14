@@ -1,0 +1,8 @@
+---
+import AppIsland from "../astro/AppIsland";
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="Datos de envío">
+  <AppIsland client:only="react" name="checkout" />
+</Base>

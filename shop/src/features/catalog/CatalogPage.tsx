@@ -59,6 +59,14 @@ export function CatalogPage() {
 
   return (
     <>
+      <header className={pageStyles.intro}>
+        <p className={pageStyles.eyebrow}>Catálogo</p>
+        <h1>Tecnología esencial.</h1>
+        <p className={pageStyles.lead}>
+          Dispositivos bien pensados y sin ruido. Elige, compara y añade al carrito.
+        </p>
+      </header>
+
       <div className={pageStyles.toolbar}>
         <button
           type="button"

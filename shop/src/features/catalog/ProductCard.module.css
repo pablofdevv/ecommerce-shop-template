@@ -20,6 +20,13 @@
   object-fit: contain;
   border-radius: 20px;
   background: #ffffff;
+  transition: transform 0.3s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card:hover .image {
+    transform: translateY(-4px);
+  }
 }
 
 .imageEmpty {

@@ -1,0 +1,8 @@
+---
+import AppIsland from "../astro/AppIsland";
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="Pago">
+  <AppIsland client:only="react" name="payment" />
+</Base>

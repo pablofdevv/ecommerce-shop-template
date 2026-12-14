@@ -9,7 +9,7 @@ A complete online shop template: React storefront, admin backoffice, NestJS API 
 | Folder | What it is |
 |---|---|
 | [`api/`](api) | NestJS API + PostgreSQL |
-| [`shop/`](shop) | Storefront (React) |
+| [`shop/`](shop) | Storefront: [Astro](https://astro.build) pages with React islands |
 | [`backoffice/`](backoffice) | Admin panel (React) |
 | [`packages/ui/`](packages/ui) | Own component library (`@ecommerce-shop/ui`), shared by the shop and the backoffice |
 | [`database/`](database) | Tables and test data (SQL) |
@@ -38,6 +38,10 @@ To change the products, edit the `PRODUCTS` list in that script and run:
 cd shop
 node scripts/gen-tech-catalog.mjs   # rewrites src/demo/demo-data.json and public/demo/products/*.svg
 ```
+
+### How the shop is built
+
+Astro builds one HTML page per route and each page mounts its React screen as an island, so there is no client-side router: moving between pages is a normal navigation, and the cart lives in `localStorage`. The addresses with a dynamic part (`/products/:id`, `/categories/:id`, `/my-orders/:id`) are prerendered for the demo catalogue; with a real API they are served by `404.html`, which finds the right page from the address (the Netlify rules are in `shop/public/_redirects`).
 
 ## Run it locally
 
@@ -100,7 +104,7 @@ Plantilla de tienda online completa: tienda en React, panel de administración, 
 | Carpeta | Qué es |
 |---|---|
 | [`api/`](api) | API en NestJS + PostgreSQL |
-| [`shop/`](shop) | Tienda (React) |
+| [`shop/`](shop) | Tienda: páginas de [Astro](https://astro.build) con islas de React |
 | [`backoffice/`](backoffice) | Panel de administración (React) |
 | [`packages/ui/`](packages/ui) | Librería de componentes propia (`@ecommerce-shop/ui`), compartida por la tienda y el backoffice |
 | [`database/`](database) | Tablas y datos de prueba (SQL) |
@@ -129,6 +133,10 @@ Para cambiar los productos, edita la lista `PRODUCTS` de ese script y ejecuta:
 cd shop
 node scripts/gen-tech-catalog.mjs   # reescribe src/demo/demo-data.json y public/demo/products/*.svg
 ```
+
+#### Cómo está hecha la tienda
+
+Astro genera una página HTML por ruta y cada página monta su pantalla de React como una isla, así que no hay router en el navegador: moverse entre páginas es una navegación normal y el carrito vive en `localStorage`. Las direcciones con una parte dinámica (`/products/:id`, `/categories/:id`, `/my-orders/:id`) se prerrenderizan para el catálogo de demo; con una API real las sirve `404.html`, que encuentra la página a partir de la dirección (las reglas de Netlify están en `shop/public/_redirects`).
 
 ### Arrancar en local
 

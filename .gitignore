@@ -38,3 +38,6 @@ docs/screenshots/
 
 # proprietary fonts, local only
 shop/src/assets/fonts/private/
+
+# Astro
+.astro/

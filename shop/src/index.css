@@ -63,8 +63,45 @@ a {
 main {
   max-width: var(--max-width-content);
   margin: 0 auto;
-  padding: 24px 16px;
+  padding: 24px 16px 72px;
   min-height: 70vh;
+}
+
+@media (min-width: 900px) {
+  main {
+    padding: 32px 32px 96px;
+  }
+}
+
+/* A visible focus ring for the keyboard, nothing for the mouse */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--color-primary);
+  color: #ffffff;
+}
+
+/* Smooth, quick changes of colour. Nothing moves if the person asked for less motion */
+a,
+button {
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    opacity 0.15s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 .header {

@@ -40,9 +40,6 @@ jobs:
           cache-dependency-path: shop/package-lock.json
       - run: npm ci
       - run: npm run build
-      # Pages has no server rewrites: a deep link (/about) falls back to the app through 404.html
-      - name: SPA fallback
-        run: cp dist/index.html dist/404.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: shop/dist

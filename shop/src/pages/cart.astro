@@ -1,0 +1,8 @@
+---
+import AppIsland from "../astro/AppIsland";
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="Carrito">
+  <AppIsland client:only="react" name="cart" />
+</Base>

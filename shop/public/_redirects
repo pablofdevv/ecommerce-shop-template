@@ -1,1 +1,6 @@
-/*  /index.html  200
+# The pages of products, categories and orders are prerendered only for the demo catalogue.
+# With a real API their addresses are served by the fallback page, which finds the right page from the address.
+# A file that exists (a prerendered page) always wins over these rules.
+/products/*    /404.html  200
+/categories/*  /404.html  200
+/my-orders/*   /404.html  200

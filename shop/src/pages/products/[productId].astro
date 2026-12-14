@@ -1,0 +1,17 @@
+---
+import data from "../../demo/demo-data.json";
+import AppIsland from "../../astro/AppIsland";
+import Base from "../../layouts/Base.astro";
+
+// Only the demo catalogue is prerendered. With a real API the ids are not known at build time:
+// those addresses are served by the fallback page (404.astro), which finds the page from the address.
+export function getStaticPaths() {
+  if (import.meta.env.VITE_DEMO !== "true") return [];
+  return data.products.map((item) => ({ params: { productId: item.id }, props: { item } }));
+}
+const { item } = Astro.props;
+---
+
+<Base title={item.title} description={item.description}>
+  <AppIsland client:only="react" name="product" />
+</Base>
