@@ -20,6 +20,13 @@ window.matchMedia = (query: string) =>
     onchange: null,
   }) as MediaQueryList;
 
+// jsdom has no ResizeObserver (used to animate the height of the product tabs)
+globalThis.ResizeObserver = class {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+};
+
 afterEach(() => {
   cleanup();
 });

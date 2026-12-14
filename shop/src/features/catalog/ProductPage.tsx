@@ -6,6 +6,7 @@ import { useGetProductQuery } from "./catalogApi";
 import styles from "./ProductPage.module.css";
 import { Facebook01Icon, Linkedin01Icon, NewTwitterIcon } from "@hugeicons/core-free-icons";
 import { Icon } from "../../components/Icon";
+import { DirectionAwareTabs } from "../../components/cult/DirectionAwareTabs";
 
 export function ProductPage() {
   const { productId } = useParams();
@@ -75,7 +76,6 @@ export function ProductPage() {
           <p className={styles.price}>
             {formatEuro(priceWithTax(product.basePrice, product.taxRate))}
           </p>
-          <p className={styles.description}>{product.description}</p>
 
           {isSoldOut ? (
             <>
@@ -101,6 +101,31 @@ export function ProductPage() {
               </div>
             </>
           )}
+
+          <DirectionAwareTabs
+            label="Información del producto"
+            tabs={[
+              { id: "description", label: "Descripción", content: <p>{product.description}</p> },
+              {
+                id: "shipping",
+                label: "Envío",
+                content: (
+                  <ul>
+                    <li>Envío en 24-48 horas laborables.</li>
+                    <li>Gratis a partir de 50 €.</li>
+                    <li>Recogida en tienda disponible.</li>
+                  </ul>
+                ),
+              },
+              {
+                id: "returns",
+                label: "Devoluciones",
+                content: (
+                  <p>Tienes 30 días para devolverlo si no te convence, sin dar explicaciones.</p>
+                ),
+              },
+            ]}
+          />
 
           <dl className={styles.details}>
             <dt>SKU</dt>
