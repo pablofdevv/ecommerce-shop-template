@@ -16,6 +16,18 @@ A complete online shop template: React storefront, admin backoffice, NestJS API 
 | [`e2e/`](e2e) | End-to-end tests with Playwright |
 | [`docs/`](docs) | Class diagram, CI/CD guide, reCAPTCHA and e2e tests (English and Spanish) |
 
+## Screenshots
+
+| | |
+|---|---|
+| ![Catalogue](docs/images/01-catalog.png) | ![Product](docs/images/05-product.png) |
+| ![Filters](docs/images/03-filters.png) | ![Cart](docs/images/06-cart.png) |
+
+<p>
+  <img src="docs/images/m1-catalog.png" alt="Catalogue on mobile" width="240">
+  <img src="docs/images/m2-product.png" alt="Product on mobile" width="240">
+</p>
+
 ## Live demo
 
 The demo on GitHub Pages has no server: the shop runs in *demo mode* (`VITE_DEMO=true`) and answers the public API calls in the browser with the catalogue of [`shop/scripts/gen-tech-catalog.mjs`](shop/scripts/gen-tech-catalog.mjs). Browsing, filtering and the cart work; sign-in, checkout and the backoffice need the real API.
@@ -94,6 +106,18 @@ Plantilla de tienda online completa: tienda en React, panel de administración, 
 | [`database/`](database) | Tablas y datos de prueba (SQL) |
 | [`e2e/`](e2e) | Tests end-to-end con Playwright |
 | [`docs/`](docs) | Diagrama de clases, guía de CI/CD, reCAPTCHA y tests e2e (en inglés y español) |
+
+### Capturas
+
+| | |
+|---|---|
+| ![Catálogo](docs/images/01-catalog.png) | ![Producto](docs/images/05-product.png) |
+| ![Filtros](docs/images/03-filters.png) | ![Carrito](docs/images/06-cart.png) |
+
+<p>
+  <img src="docs/images/m1-catalog.png" alt="Catálogo en móvil" width="240">
+  <img src="docs/images/m2-product.png" alt="Producto en móvil" width="240">
+</p>
 
 ### Demo en vivo
 
