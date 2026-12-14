@@ -6,7 +6,7 @@ import { CreateAdminProductDto } from "./create-admin-product.dto";
 // Un producto correcto: cada test cambia solo el campo que quiere probar
 const validProduct = {
   name: "Sofá Grifo",
-  sku: "FUR-SOF-099",
+  sku: "ECS-SOF-099",
   basePrice: 400,
   stock: 3,
   categoryId: "c0000000-0000-4000-8000-000000000003",

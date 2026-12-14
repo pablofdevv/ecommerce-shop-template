@@ -1,0 +1,59 @@
+# Live demo of the shop on GitHub Pages. It runs in demo mode: the catalogue comes from
+# database/seed.sql and is answered in the browser, so no API or database is needed.
+# One-time setup: Settings > Pages > Source: "GitHub Actions" (the repo owner does it once).
+name: pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "shop/**"
+      - "packages/ui/**"
+      - "database/seed.sql"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch: # the button: publish again
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      VITE_DEMO: "true"
+      VITE_BASE: /${{ github.event.repository.name }}/
+      VITE_API_URL: https://demo.invalid/api/v1
+    defaults:
+      run:
+        working-directory: shop
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: shop/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      # Pages has no server rewrites: a deep link (/about) falls back to the app through 404.html
+      - name: SPA fallback
+        run: cp dist/index.html dist/404.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: shop/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

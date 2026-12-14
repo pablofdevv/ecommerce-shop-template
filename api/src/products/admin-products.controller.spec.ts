@@ -78,7 +78,7 @@ describe("AdminProductsController", () => {
     // Dado: un body ya validado por el DTO
     const product = {
       name: "Sofá Grifo",
-      sku: "FUR-SOF-099",
+      sku: "ECS-SOF-099",
       basePrice: 400,
       stock: 3,
       categoryId: "c0000000-0000-4000-8000-000000000003",

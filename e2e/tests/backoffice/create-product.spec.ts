@@ -10,7 +10,7 @@ test.describe("Create a product", () => {
   test("Successful creation", async ({ page }) => {
     // SKU distinto en cada ejecución: el producto se queda en la base de datos
     // y el SKU es único, así el test se puede repetir sin borrar nada
-    const sku = `FUR-SOF-E2E-${Date.now()}`;
+    const sku = `ECS-SOF-E2E-${Date.now()}`;
 
     // Cuando Luis crea "Sofá Grifo", 400 € sin IVA, 3 unidades, categoría "Sofás"
     await page.getByRole("link", { name: "+ Agregar producto" }).click();

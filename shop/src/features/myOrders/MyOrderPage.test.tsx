@@ -25,7 +25,7 @@ const order = {
     {
       id: "line-1",
       productName: "Silla Nora",
-      sku: "FUR-SIL-001",
+      sku: "ECS-SIL-001",
       quantity: 2,
       unitPrice: 100,
       taxRate: 21,

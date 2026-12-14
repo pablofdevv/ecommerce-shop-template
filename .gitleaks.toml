@@ -1,0 +1,14 @@
+title = "ecommerce-shop-template"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Public demo values and lock files"
+paths = [
+  '''package-lock\.json$''',
+  '''\.env\.example$''',
+]
+regexes = [
+  '''EcommerceShop123''', # the public password of the seed users
+]

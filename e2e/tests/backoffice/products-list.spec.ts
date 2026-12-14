@@ -21,7 +21,7 @@ test.describe("Products list in the backoffice", () => {
     }
 
     // Con productos y su SKU
-    await expect(page.getByRole("row").filter({ hasText: "SKU: FUR-" }).first()).toBeVisible();
+    await expect(page.getByRole("row").filter({ hasText: "SKU: ECS-" }).first()).toBeVisible();
 
     // Y la paginación, porque hay más productos de los que caben en una página
     await expect(page.getByRole("navigation", { name: "Paginación" })).toBeVisible();
@@ -51,10 +51,10 @@ test.describe("Products list in the backoffice", () => {
     // Entonces solo ve la "Silla Nora"
     await expect(productRows).toHaveCount(1);
     await expect(productRows).toContainText("Silla Nora");
-    await expect(productRows).toContainText("FUR-SIL-001");
+    await expect(productRows).toContainText("ECS-SIL-001");
 
-    // Cuando busca el SKU "FUR-SOF-014"
-    await page.getByLabel("Buscar:").fill("FUR-SOF-014");
+    // Cuando busca el SKU "ECS-SOF-014"
+    await page.getByLabel("Buscar:").fill("ECS-SOF-014");
 
     // Entonces solo ve el "Sofá Tortuga", que también sale aunque esté desactivado
     await expect(productRows).toContainText("Sofá Tortuga");

@@ -57,7 +57,7 @@ const anaOrder: AdminOrderDetail = {
     {
       id: "f2000000-0000-4000-8000-000000000001",
       productName: "Silla Nora",
-      sku: "FUR-SIL-001",
+      sku: "ECS-SIL-001",
       quantity: 2,
       unitPrice: 100,
       taxRate: 21,
@@ -90,7 +90,7 @@ describe("OrderPage", () => {
     expect(screen.getAllByText("Ana López")).toHaveLength(2);
     expect(screen.getAllByText("611223344")).toHaveLength(2);
     expect(screen.getByText("ana@mail.com")).toBeInTheDocument();
-    expect(screen.getByText("FUR-SIL-001")).toBeInTheDocument();
+    expect(screen.getByText("ECS-SIL-001")).toBeInTheDocument();
     expect(screen.getByText("Calle Mayor 1")).toBeInTheDocument();
     expect(screen.getByText("8,00 €")).toBeInTheDocument();
     expect(screen.getByText("250,00 €")).toBeInTheDocument();

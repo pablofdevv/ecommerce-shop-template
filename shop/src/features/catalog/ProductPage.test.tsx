@@ -15,7 +15,7 @@ const chairNora: ProductDetail = {
   id: "d0000000-0000-4000-8000-000000000001",
   title: "Silla Nora",
   description: "Silla de diseño con asiento envolvente blanco y patas de madera.",
-  sku: "FUR-SIL-001",
+  sku: "ECS-SIL-001",
   categoryName: "Sillas",
   basePrice: 100,
   taxRate: 21,
@@ -48,7 +48,7 @@ describe("Product page", () => {
     expect(screen.getByRole("heading", { level: 1, name: "Silla Nora" })).toBeInTheDocument();
     expect(screen.getByText(chairNora.description)).toBeInTheDocument();
     expect(screen.getByText("Sillas")).toBeInTheDocument();
-    expect(screen.getByText("FUR-SIL-001")).toBeInTheDocument();
+    expect(screen.getByText("ECS-SIL-001")).toBeInTheDocument();
     expect(screen.getByRole("img", { name: "Silla Nora" })).toHaveAttribute(
       "src",
       "/silla-nora-1.jpg",

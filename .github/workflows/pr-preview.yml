@@ -1,0 +1,60 @@
+# Builds the demo of the shop for every PR that touches it, checks the demo data is
+# in sync with the seed, and leaves the build as an artifact you can open locally.
+name: pr-preview
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "shop/**"
+      - "packages/ui/**"
+      - "database/seed.sql"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-preview-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    env:
+      VITE_DEMO: "true"
+      VITE_BASE: /preview/
+      VITE_API_URL: https://demo.invalid/api/v1
+    defaults:
+      run:
+        working-directory: shop
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: shop/package-lock.json
+      - run: npm ci
+      - name: Demo data is in sync with database/seed.sql
+        run: |
+          node scripts/gen-demo-data.mjs
+          git diff --exit-code -- src/demo/demo-data.json || {
+            echo "::error::Run 'node scripts/gen-demo-data.mjs' in shop/ and commit src/demo/demo-data.json"
+            exit 1
+          }
+      - run: npm run build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: shop-preview
+          path: shop/dist
+          retention-days: 7
+      - name: How to open it
+        run: |
+          {
+            echo "### Shop preview"
+            echo "Download the **shop-preview** artifact, unzip it and run:"
+            echo '```bash'
+            echo "npx serve -s -l 4200 ."
+            echo '```'
+            echo "It uses the demo catalogue, so it needs no API. The live demo is published from \`main\` by the \`pages\` workflow."
+          } >> "$GITHUB_STEP_SUMMARY"

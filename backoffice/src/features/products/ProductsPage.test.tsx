@@ -151,15 +151,15 @@ describe("ProductsPage", () => {
       isError: false,
     } as never);
     renderWithProviders(<ProductsPage />);
-    await user.type(screen.getByLabelText("Buscar:"), "FUR-SIL-001");
+    await user.type(screen.getByLabelText("Buscar:"), "ECS-SIL-001");
     expect(vi.mocked(useGetAdminProductsQuery)).not.toHaveBeenLastCalledWith(
-      expect.objectContaining({ search: "FUR-SIL-001" }),
+      expect.objectContaining({ search: "ECS-SIL-001" }),
     );
     act(() => {
       vi.advanceTimersByTime(500);
     });
     expect(vi.mocked(useGetAdminProductsQuery)).toHaveBeenLastCalledWith(
-      expect.objectContaining({ search: "FUR-SIL-001" }),
+      expect.objectContaining({ search: "ECS-SIL-001" }),
     );
   });
   it("Escenario: al cambiar de filtro no se ve la lista anterior mientras carga", () => {
@@ -243,7 +243,7 @@ describe("ProductsPage", () => {
             {
               id: NORA_ID,
               name: "Silla Nora",
-              sku: "FUR-SIL-001",
+              sku: "ECS-SIL-001",
               basePrice: "100.00",
               stock: 5,
               status: "ACTIVE",
@@ -253,7 +253,7 @@ describe("ProductsPage", () => {
             {
               id: LAMP_ID,
               name: "Lámpara Syltherine",
-              sku: "FUR-LAM-009",
+              sku: "ECS-LAM-009",
               basePrice: "50.00",
               stock: 3,
               status: "INACTIVE",

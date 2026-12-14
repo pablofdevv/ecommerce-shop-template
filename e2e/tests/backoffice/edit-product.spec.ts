@@ -2,7 +2,7 @@ import type { Page, Response } from "@playwright/test";
 import { LUIS, expect, logInToBackoffice, test } from "../fixtures";
 
 // "Silla Nora" in the seed: 100 € without VAT
-const NORA = { id: "d0000000-0000-4000-8000-000000000001", sku: "FUR-SIL-001", basePrice: 100 };
+const NORA = { id: "d0000000-0000-4000-8000-000000000001", sku: "ECS-SIL-001", basePrice: 100 };
 const API_URL = "http://localhost:3000/api/v1";
 const SHOP_URL = "http://localhost:5173";
 

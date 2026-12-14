@@ -48,9 +48,9 @@ describe("AdminProductsService", () => {
     expect(query).toHaveBeenCalledWith(expect.any(String), [undefined, undefined, undefined, 0, 6]);
   });
   it("con filtro pasa los parametros correctamente", async () => {
-    await service.findAll(1, 6, "FUR-SIL-001", "ACTIVE");
+    await service.findAll(1, 6, "ECS-SIL-001", "ACTIVE");
     expect(query).toHaveBeenCalledWith(expect.any(String), [
-      "FUR-SIL-001",
+      "ECS-SIL-001",
       "ACTIVE",
       undefined,
       0,
@@ -148,7 +148,7 @@ describe("AdminProductsService", () => {
     // El «Sofá Grifo» de la tarjeta, sin IVA (el IVA es opcional)
     const newProduct = {
       name: "Sofá Grifo",
-      sku: "FUR-SOF-099",
+      sku: "ECS-SOF-099",
       basePrice: 400,
       stock: 3,
       categoryId: "c0000000-0000-4000-8000-000000000003",
@@ -171,7 +171,7 @@ describe("AdminProductsService", () => {
       // Entonces: se guarda con sus datos y llega ACTIVE, listo para salir en la tienda
       expect(query).toHaveBeenCalledWith(expect.stringContaining("INSERT INTO products"), [
         "Sofá Grifo",
-        "FUR-SOF-099",
+        "ECS-SOF-099",
         400,
         3,
         newProduct.categoryId,
@@ -204,7 +204,7 @@ describe("AdminProductsService", () => {
       query.mockRejectedValueOnce(postgresError("23505"));
 
       // Cuando: Luis crea otro con ese SKU
-      const promise = service.create({ ...newProduct, sku: "FUR-SIL-001" });
+      const promise = service.create({ ...newProduct, sku: "ECS-SIL-001" });
 
       // Entonces: recibe un 409 con el mensaje del escenario
       await expect(promise).rejects.toThrow(
@@ -238,7 +238,7 @@ describe("AdminProductsService", () => {
   const nora = {
     id: NORA_ID,
     name: "Silla Nora",
-    sku: "FUR-SIL-001",
+    sku: "ECS-SIL-001",
     basePrice: "100.00",
     stock: 5,
     status: "ACTIVE",
@@ -338,7 +338,7 @@ describe("AdminProductsService", () => {
       query.mockRejectedValueOnce(postgresError("23505"));
 
       // Cuando: Luis le pone ese SKU a la «Silla Nora»
-      const promise = service.update(NORA_ID, { sku: "FUR-TAB-003" });
+      const promise = service.update(NORA_ID, { sku: "ECS-TAB-003" });
 
       // Entonces: recibe un 409, como al crear
       await expect(promise).rejects.toThrow(ConflictException);

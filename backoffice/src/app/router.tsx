@@ -14,8 +14,7 @@ import { OrderPage } from "../features/orders/OrderPage";
 import { CustomersPage } from "../features/customers/CustomersPage";
 import { CustomerPage } from "../features/customers/CustomerPage";
 
-// All the pages of the MVP are already here (as placeholders).
-// Your card changes the page file, not this router.
+// All the routes of the app.
 export const router = createBrowserRouter([
   {
     path: "/",

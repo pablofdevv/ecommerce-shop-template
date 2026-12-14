@@ -22,7 +22,7 @@ test.describe("Order detail in the backoffice", () => {
     // Y las líneas con SKU
     const products = page.getByRole("region", { name: "Productos del pedido" });
     await expect(products).toContainText("Silla Nora");
-    await expect(products).toContainText("FUR-SIL-001");
+    await expect(products).toContainText("ECS-SIL-001");
 
     // Y la dirección de entrega
     const address = page.getByRole("region", { name: "Dirección de entrega" });

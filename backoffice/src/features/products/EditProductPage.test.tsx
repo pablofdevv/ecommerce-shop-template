@@ -26,7 +26,7 @@ vi.mock("react-router", async (importOriginal) => ({
 const nora = {
   id: NORA_ID,
   name: "Silla Nora",
-  sku: "FUR-SIL-001",
+  sku: "ECS-SIL-001",
   basePrice: "100.00",
   stock: 5,
   status: "ACTIVE",

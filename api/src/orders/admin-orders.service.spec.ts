@@ -285,7 +285,7 @@ describe("AdminOrdersService", () => {
     const chairLineRow = {
       id: "f2000000-0000-4000-8000-000000000001",
       product_name: "Silla Nora",
-      sku: "FUR-SIL-001",
+      sku: "ECS-SIL-001",
       quantity: 2,
       unit_price: "100.00",
       tax_rate: "21.00",
@@ -319,7 +319,7 @@ describe("AdminOrdersService", () => {
           {
             id: "f2000000-0000-4000-8000-000000000001",
             productName: "Silla Nora",
-            sku: "FUR-SIL-001",
+            sku: "ECS-SIL-001",
             quantity: 2,
             unitPrice: 100,
             taxRate: 21,

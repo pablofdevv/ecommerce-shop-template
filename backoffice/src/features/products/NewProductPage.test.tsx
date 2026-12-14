@@ -27,7 +27,7 @@ const createProduct = vi.fn();
 async function fillForm(values: { basePrice?: string; stock?: string; category?: string } = {}) {
   const user = userEvent.setup();
   await user.type(screen.getByLabelText("Nombre"), "Sofá Grifo");
-  await user.type(screen.getByLabelText("SKU"), "FUR-SOF-099");
+  await user.type(screen.getByLabelText("SKU"), "ECS-SOF-099");
   await user.clear(screen.getByLabelText("Precio sin IVA"));
   await user.type(screen.getByLabelText("Precio sin IVA"), values.basePrice ?? "400");
   await user.clear(screen.getByLabelText("Stock"));
@@ -49,13 +49,13 @@ describe("NewProductPage", () => {
     // Dado: la página de nuevo producto
     renderWithProviders(<NewProductPage />);
 
-    // Cuando: Luis crea «Sofá Grifo», SKU FUR-SOF-099, 400 € sin IVA, 3 unidades, en Sofás
+    // Cuando: Luis crea «Sofá Grifo», SKU ECS-SOF-099, 400 € sin IVA, 3 unidades, en Sofás
     await fillForm();
 
     // Entonces: se envía a la API con IVA 21 % (el que viene por defecto) y vuelve al listado
     expect(createProduct).toHaveBeenCalledWith({
       name: "Sofá Grifo",
-      sku: "FUR-SOF-099",
+      sku: "ECS-SOF-099",
       basePrice: 400,
       stock: 3,
       categoryId: SOFAS_ID,

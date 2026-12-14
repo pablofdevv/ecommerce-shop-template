@@ -19,37 +19,40 @@ import { AboutPage } from "../features/about/AboutPage";
 import { ContactPage } from "../features/about/ContactPage";
 import { InfoPage } from "../features/legal/InfoPage";
 
-// All the pages of the MVP are already here (as placeholders).
-// Your card changes the page file, not this router.
-export const router = createBrowserRouter([
-  { path: "login", element: <LoginPage /> },
-  { path: "register", element: <RegisterPage /> },
-  { path: "forgot-password", element: <ForgotPasswordPage /> },
-  { path: "reset-password", element: <ResetPasswordPage /> },
-  {
-    path: "/",
-    element: <Layout />,
-    children: [
-      { index: true, element: <CatalogPage /> },
-      { path: "categories/:categoryId", element: <CategoryPage /> },
-      { path: "products/:productId", element: <ProductPage /> },
-      { path: "cart", element: <CartPage /> },
-      { path: "verify-email", element: <VerifyEmailPage /> },
-      { path: "about", element: <AboutPage /> },
-      { path: "contact", element: <ContactPage /> },
-      { path: "payment-methods", element: <InfoPage title="Formas de pago" /> },
-      { path: "returns", element: <InfoPage title="Devoluciones" /> },
-      { path: "privacy", element: <InfoPage title="Política de privacidad" /> },
-      {
-        element: <ProtectedRoute />, // only logged-in users
-        children: [
-          { path: "checkout", element: <CheckoutPage /> },
-          { path: "payment", element: <PaymentPage /> },
-          { path: "my-orders", element: <MyOrdersPage /> },
-          { path: "my-orders/:orderId", element: <MyOrderPage /> },
-        ],
-      },
-      { path: "*", element: <NotFoundPage /> },
-    ],
-  },
-]);
+// All the routes of the app.
+export const router = createBrowserRouter(
+  [
+    { path: "login", element: <LoginPage /> },
+    { path: "register", element: <RegisterPage /> },
+    { path: "forgot-password", element: <ForgotPasswordPage /> },
+    { path: "reset-password", element: <ResetPasswordPage /> },
+    {
+      path: "/",
+      element: <Layout />,
+      children: [
+        { index: true, element: <CatalogPage /> },
+        { path: "categories/:categoryId", element: <CategoryPage /> },
+        { path: "products/:productId", element: <ProductPage /> },
+        { path: "cart", element: <CartPage /> },
+        { path: "verify-email", element: <VerifyEmailPage /> },
+        { path: "about", element: <AboutPage /> },
+        { path: "contact", element: <ContactPage /> },
+        { path: "payment-methods", element: <InfoPage title="Formas de pago" /> },
+        { path: "returns", element: <InfoPage title="Devoluciones" /> },
+        { path: "privacy", element: <InfoPage title="Política de privacidad" /> },
+        {
+          element: <ProtectedRoute />, // only logged-in users
+          children: [
+            { path: "checkout", element: <CheckoutPage /> },
+            { path: "payment", element: <PaymentPage /> },
+            { path: "my-orders", element: <MyOrdersPage /> },
+            { path: "my-orders/:orderId", element: <MyOrderPage /> },
+          ],
+        },
+        { path: "*", element: <NotFoundPage /> },
+      ],
+    },
+  ],
+  // GitHub Pages serves the site under /<repo>/ (see VITE_BASE in vite.config.ts)
+  { basename: import.meta.env.BASE_URL.replace(/\/$/, "") || "/" },
+);

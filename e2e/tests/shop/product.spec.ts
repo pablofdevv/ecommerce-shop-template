@@ -16,7 +16,7 @@ test.describe("Ver la ficha de un producto", () => {
       page.getByText("Silla de diseño con asiento envolvente blanco y patas de madera."),
     ).toBeVisible();
     await expect(page.getByText("Sillas", { exact: true })).toBeVisible();
-    await expect(page.getByText("FUR-SIL-001")).toBeVisible();
+    await expect(page.getByText("ECS-SIL-001")).toBeVisible();
     await expect(page.getByRole("img", { name: "Silla Nora" })).toBeVisible();
     await expect(page.getByText(/121,00\s€/)).toBeVisible();
     await expect(page.getByText("5 unidades disponibles")).toBeVisible();
