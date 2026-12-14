@@ -177,3 +177,53 @@
     font-size: 0.875rem;
   }
 }
+
+/* Category pills: a rounded bar, the active one is black */
+.pills {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: 16px;
+  padding: 6px;
+  overflow-x: auto;
+  border-radius: 999px;
+  background: #e8e8ec;
+  scrollbar-width: none;
+}
+
+.pill,
+.pillActive {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.pill {
+  background: none;
+  color: var(--color-text);
+}
+
+.pill:hover {
+  background: rgb(0 0 0 / 6%);
+}
+
+.pillActive {
+  background: var(--color-primary);
+  color: #ffffff;
+}
+
+.pillDot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}

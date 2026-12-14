@@ -13,6 +13,9 @@ import { FilterHorizontalIcon } from "@hugeicons/core-free-icons";
 
 const PAGE_SIZE = 16;
 
+// One dot colour per category pill
+const DOT_COLORS = ["#f43f5e", "#0a7cff", "#1f9d6b", "#f59e0b", "#8b5cf6", "#14b8a6"];
+
 export function CatalogPage() {
   const [page, setPage] = useState<number>(1);
   const [sort, setSort] = useState<ProductSort | "">("");
@@ -59,6 +62,36 @@ export function CatalogPage() {
 
   return (
     <>
+      <div className={pageStyles.pills} role="group" aria-label="Categorías">
+        <button
+          type="button"
+          aria-pressed={selectedIds.length === 0}
+          className={selectedIds.length === 0 ? pageStyles.pillActive : pageStyles.pill}
+          onClick={() => changeFilter([])}
+        >
+          Todos
+        </button>
+        {categories.map((category, index) => {
+          const isActive = selectedIds.length === 1 && selectedIds[0] === category.id;
+          return (
+            <button
+              key={category.id}
+              type="button"
+              aria-pressed={isActive}
+              className={isActive ? pageStyles.pillActive : pageStyles.pill}
+              onClick={() => changeFilter([category.id])}
+            >
+              <span
+                className={pageStyles.pillDot}
+                style={{ background: DOT_COLORS[index % DOT_COLORS.length] }}
+                aria-hidden="true"
+              />
+              {category.name}
+            </button>
+          );
+        })}
+      </div>
+
       <div className={pageStyles.toolbar}>
         <button
           type="button"
