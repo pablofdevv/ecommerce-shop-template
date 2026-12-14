@@ -33,34 +33,35 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 8px 20px;
+  gap: 4px 8px;
   order: 3;
   width: 100%;
 }
 
 .menu a {
-  color: #000;
-  font-size: 14px;
-  font-weight: 400;
-  text-decoration: none;
-}
-
-.menu a {
   position: relative;
+  padding: 8px 16px;
+  border-radius: var(--radius-control);
+  color: var(--color-muted);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
 }
 
 .menu a:hover {
-  color: var(--color-muted);
+  color: var(--color-text);
 }
 
-.menu a:global(.active)::after {
-  content: "";
-  position: absolute;
-  right: 0;
-  bottom: -6px;
-  left: 0;
-  height: 2px;
-  background: var(--color-primary);
+/* The page you are on: a soft pill, no underline */
+.menu a:global(.active) {
+  background: var(--color-soft);
+  color: var(--color-text);
 }
 
 .icons {
@@ -182,7 +183,7 @@
   .menu {
     order: 0;
     width: auto;
-    gap: 48px;
+    gap: 8px;
   }
 
   .icons {
