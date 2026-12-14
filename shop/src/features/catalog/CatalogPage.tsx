@@ -1,4 +1,5 @@
 import { Pagination } from "@ecommerce-shop/ui";
+import { TextAnimate } from "../../components/cult/TextAnimate";
 import { ProductCard } from "./ProductCard";
 import styles from "./ProductCard.module.css";
 import pageStyles from "./CatalogPage.module.css";
@@ -61,7 +62,7 @@ export function CatalogPage() {
     <>
       <header className={pageStyles.intro}>
         <p className={pageStyles.eyebrow}>Catálogo</p>
-        <h1>Tecnología esencial.</h1>
+        <TextAnimate as="h1" text="Tecnología esencial." />
         <p className={pageStyles.lead}>
           Dispositivos bien pensados y sin ruido. Elige, compara y añade al carrito.
         </p>

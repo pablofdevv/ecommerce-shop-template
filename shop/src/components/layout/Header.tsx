@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink } from "react-router";
 import { useAppSelector } from "../../app/hooks";
+import { RollingNumber } from "../cult/RollingNumber";
 import { selectCartCount } from "../../features/cart/cartSlice";
 import { useAccountSession } from "../../features/auth/useAccountSession";
 import { SearchBar } from "../../features/catalog/SearchBar";
@@ -112,7 +113,11 @@ export function Header() {
           </button>
           <Link to="/cart" aria-label="Carrito" className={styles.cart}>
             <Icon icon={ShoppingCart01Icon} size={22} />
-            {cartCount > 0 && <span className={styles.badge}>{cartCount}</span>}
+            {cartCount > 0 && (
+              <span className={styles.badge}>
+                <RollingNumber value={cartCount} />
+              </span>
+            )}
           </Link>
         </div>
       </header>

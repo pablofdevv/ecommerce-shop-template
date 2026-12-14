@@ -9,7 +9,8 @@
   font-size: 0.9375rem;
 }
 
-.intro h1 {
+.intro h1,
+.intro h2 {
   font-size: clamp(2.25rem, 6vw, 4rem);
   line-height: 1.02;
   letter-spacing: -0.035em;

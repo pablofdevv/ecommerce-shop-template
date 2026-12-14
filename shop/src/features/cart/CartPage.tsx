@@ -1,5 +1,6 @@
 import styles from "./CartPage.module.css";
 import { useAppDispatch, useAppSelector } from "../../app/hooks";
+import { RollingNumber } from "../../components/cult/RollingNumber";
 import { formatEuro, priceWithTax } from "../../lib/money";
 import { useGetShippingCostQuery } from "./cartApi";
 import { itemRemoved, quantityChanged, selectCartTotals, type CartItem } from "./cartSlice";
@@ -67,11 +68,15 @@ export function CartPage() {
           <h1>Total del carrito</h1>
           <div className={styles.totalRow}>
             <span>Subtotal sin IVA</span>
-            <span>{formatEuro(totals.subtotal)}</span>
+            <span>
+              <RollingNumber value={totals.subtotal} precision={2} format={formatEuro} />
+            </span>
           </div>
           <div className={styles.totalRow}>
             <span>IVA</span>
-            <span>{formatEuro(totals.vat)}</span>
+            <span>
+              <RollingNumber value={totals.vat} precision={2} format={formatEuro} />
+            </span>
           </div>
           <div className={styles.totalRow}>
             <span>Envío</span>
@@ -79,7 +84,13 @@ export function CartPage() {
           </div>
           <div className={styles.totalRow}>
             <span>Total</span>
-            <span>{shippingKnown ? formatEuro(totals.total + shipping) : pendingText}</span>
+            <span>
+              {shippingKnown ? (
+                <RollingNumber value={totals.total + shipping} precision={2} format={formatEuro} />
+              ) : (
+                pendingText
+              )}
+            </span>
           </div>
           <button
             className={styles.checkoutButton}

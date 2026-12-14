@@ -89,7 +89,7 @@ git config core.hooksPath .githooks
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). A few animated components are adapted from [Cult UI](https://www.cult-ui.com) (MIT): see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ---
 
@@ -184,4 +184,4 @@ git config core.hooksPath .githooks
 
 ### Licencia
 
-[MIT](LICENSE)
+[MIT](LICENSE). Algunos componentes animados están adaptados de [Cult UI](https://www.cult-ui.com) (MIT): mira [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
