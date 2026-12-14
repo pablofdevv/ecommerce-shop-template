@@ -7,28 +7,27 @@
   text-align: center;
 }
 
-/* The photo sits in a soft rounded frame */
+/* The photo, with no frame around it */
 .frame {
   display: block;
   width: 100%;
-  padding: 14px;
-  border-radius: 28px;
-  background: var(--color-soft);
 }
 
+/* contain: the whole product is always visible, nothing is cropped */
 .image {
   width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-radius: 18px;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  border-radius: 20px;
+  background: #ffffff;
 }
 
 .imageEmpty {
   display: grid;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1 / 1;
   place-items: center;
-  border-radius: 18px;
+  border-radius: 20px;
   color: var(--color-muted);
 }
 
