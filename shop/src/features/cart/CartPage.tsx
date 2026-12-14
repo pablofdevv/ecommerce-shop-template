@@ -1,5 +1,6 @@
 import styles from "./CartPage.module.css";
 import { useAppDispatch, useAppSelector } from "../../app/hooks";
+import EmptyState from "../../components/arc/empty-state/empty-state";
 import { RollingNumber } from "../../components/cult/RollingNumber";
 import { formatEuro, priceWithTax } from "../../lib/money";
 import { useGetShippingCostQuery } from "./cartApi";
@@ -61,7 +62,21 @@ export function CartPage() {
                 </button>
               </section>
             ))}
-            {isEmpty && <p className={styles.mutedText}>Tu carrito está vacío</p>}
+            {isEmpty && (
+              <EmptyState
+                title="Tu carrito está vacío"
+                description="Añade algún producto del catálogo para empezar."
+                action={
+                  <button
+                    type="button"
+                    className={styles.checkoutButton}
+                    onClick={() => navigate("/")}
+                  >
+                    Ver el catálogo
+                  </button>
+                }
+              />
+            )}
           </div>
         </aside>
         <aside className={styles.cartTotal}>

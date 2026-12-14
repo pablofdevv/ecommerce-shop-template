@@ -1,4 +1,5 @@
 import { Pagination } from "@ecommerce-shop/ui";
+import { Skeleton } from "../../components/arc/skeleton/skeleton";
 import { TextAnimate } from "../../components/cult/TextAnimate";
 import { ProductCard } from "./ProductCard";
 import styles from "./ProductCard.module.css";
@@ -49,7 +50,7 @@ export function CatalogPage() {
     return "Todavía no hay productos";
   }
 
-  if (isLoading) return <p>Cargando productos...</p>;
+  if (isLoading) return <Skeleton label="Cargando productos" lines={6} />;
   if (error) return <p>No se han podido cargar los productos.</p>;
 
   const total = data?.total ?? 0;

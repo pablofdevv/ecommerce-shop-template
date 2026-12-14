@@ -2,6 +2,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
 import { useAppDispatch, useAppSelector } from "../../app/hooks";
+import { announceAdded } from "../../lib/addedToast";
 import { getAddToCartError, itemAdded, type CartItem } from "./cartSlice";
 
 type Props = { product: Omit<CartItem, "quantity"> };
@@ -38,6 +39,7 @@ export function AddToCartButton({ product }: Props) {
       return;
     }
     dispatch(itemAdded(newItem));
+    announceAdded(product.productName);
   }
 
   function changeQuantity(step: number) {

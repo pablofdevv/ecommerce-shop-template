@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { useAppDispatch, useAppSelector } from "../../app/hooks";
+import { announceAdded } from "../../lib/addedToast";
 import { getAddToCartError, itemAdded, toCartItem } from "../cart/cartSlice";
 import type { Product } from "./product";
 import styles from "./ProductCard.module.css";
@@ -45,7 +46,10 @@ export function ProductCard({ product, price }: ProductCardProps) {
           type="button"
           className={styles.secondary}
           disabled={cannotAdd}
-          onClick={() => dispatch(itemAdded(cartItem))}
+          onClick={() => {
+            dispatch(itemAdded(cartItem));
+            announceAdded(title);
+          }}
         >
           Añadir
         </button>
