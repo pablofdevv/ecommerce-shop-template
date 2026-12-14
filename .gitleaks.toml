@@ -9,7 +9,8 @@ paths = [
   '''package-lock\.json$''',
   '''\.env\.example$''',
 ]
+regexTarget = "line"
 regexes = [
   '''EcommerceShop123''', # the public password of the seed users
-  '''Linkedin\d+Icon''', # Hugeicons icon name, not a LinkedIn client id
+  '''from "@hugeicons/core-free-icons"''', # icon imports (icon names look like client ids)
 ]

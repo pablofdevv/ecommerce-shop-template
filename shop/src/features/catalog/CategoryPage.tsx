@@ -32,12 +32,8 @@ export function CategoryPage() {
             {data?.products.map((product) => (
               <ProductCard
                 key={product.id}
-                id={product.id}
-                imgURL={product.imgURL}
-                title={product.title}
-                description={product.description}
+                product={product}
                 price={formatEuro(priceWithTax(Number(product.basePrice), Number(product.taxRate)))}
-                isSoldOut={product.stock === 0}
               />
             ))}
           </section>
