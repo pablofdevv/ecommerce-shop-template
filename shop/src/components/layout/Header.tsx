@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink } from "react-router";
 import { useAppSelector } from "../../app/hooks";
+import { CartDrawer } from "./CartDrawer";
 import { RollingNumber } from "../cult/RollingNumber";
 import { selectCartCount } from "../../features/cart/cartSlice";
 import { useAccountSession } from "../../features/auth/useAccountSession";
@@ -27,6 +28,7 @@ export function Header() {
   const { isSignedIn, user, signOut } = useAccountSession();
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isAccountOpen, setIsAccountOpen] = useState(false);
+  const [isCartOpen, setIsCartOpen] = useState(false);
   const accountRef = useRef<HTMLDivElement>(null);
 
   // A click outside the account box closes the dropdown
@@ -111,7 +113,17 @@ export function Header() {
           >
             <Icon icon={Search01Icon} size={22} />
           </button>
-          <Link to="/cart" aria-label="Carrito" className={styles.cart}>
+          <Link
+            to="/cart"
+            aria-label="Carrito"
+            className={styles.cart}
+            onClick={(event) => {
+              // Open the side panel; with a modified click (new tab) the link keeps working
+              if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+              event.preventDefault();
+              setIsCartOpen(true);
+            }}
+          >
             <Icon icon={ShoppingCart01Icon} size={22} />
             {cartCount > 0 && (
               <span className={styles.badge}>
@@ -121,6 +133,7 @@ export function Header() {
           </Link>
         </div>
       </header>
+      <CartDrawer open={isCartOpen} onOpenChange={setIsCartOpen} />
       {isSearchOpen && <SearchBar onClose={() => setIsSearchOpen(false)} />}
     </>
   );
