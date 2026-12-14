@@ -1,5 +1,8 @@
 # Ecommerce Shop — Class Diagram
 
+**English** · [Español](#ecommerce-shop--diagrama-de-clases)
+
+
 ```mermaid
 classDiagram
 direction LR
@@ -109,6 +112,24 @@ Order "1" *-- "1" OrderAddress : shipping address
 Order "1" *-- "1..*" OrderLine : contains
 Product "1" <-- "0..*" OrderLine : historical reference
 ```
+
+## Notes
+
+- `role`: `CUSTOMER` or `ADMIN`. There are no `Customer` or `Admin` classes.
+- `User.status`: `PENDING` (just registered, cannot sign in), `ACTIVE` or `INACTIVE`. An administrator activates or deactivates the account from the backoffice.
+- `Product.status`: `ACTIVE` or `INACTIVE`. Deleting a product from the backoffice deactivates it (soft delete), so `OrderLine.productId` always points to an existing product.
+- `basePrice` is the price without VAT. The price shown to the customer is computed with `priceWithTax()`.
+- Order subtotals, VAT and total are not stored: they are computed with the `calculate…()` methods from `OrderLine` and `shippingCost`.
+- `UserAddress` is optional (`0..1`): a user can register without an address.
+- A product can be created without images (`0..*`).
+- The `userId`, `orderId`, `productId` and `categoryId` fields are kept because this diagram also serves to design the database.
+
+---
+
+[English](#ecommerce-shop--class-diagram) · **Español**
+
+# Ecommerce Shop — Diagrama de clases
+
 
 ## Notas
 

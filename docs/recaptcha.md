@@ -1,3 +1,59 @@
+# Invisible reCAPTCHA v2 in the shop, the simple version
+
+**English** · [Español](#recaptcha-v2-invisible-en-la-tienda-versión-sencilla)
+
+There is no checkbox: Google puts a badge at the bottom right. When the user presses "Register", Google checks them in the background and only shows a challenge (the pictures) if it is suspicious.
+
+The Google key must be of type **v2 → Invisible reCAPTCHA badge**. A "checkbox" key will not work.
+
+## 1. `shop/index.html`, inside `<head>`
+
+```html
+<script src="https://www.google.com/recaptcha/api.js?render=explicit" defer></script>
+```
+
+With `defer` it runs before the React code, so `window.grecaptcha` already exists when the page mounts.
+
+## 2. `RegisterPage.tsx`: prepare the invisible captcha
+
+Keep a ref with the function that receives the token when Google answers, render the widget once inside `grecaptcha.ready()` with `size: "invisible"`, and add an empty `<div id="recaptcha" />` to the JSX (Google draws the badge there).
+
+- `childElementCount === 0` avoids the "already rendered" error that appears in development because StrictMode runs the effect twice.
+- `?.` keeps the Vitest tests from failing, since Google does not exist there.
+
+## 3. `RegisterPage.tsx`: request the token on submit
+
+`getRecaptchaToken()` returns a promise that resolves when Google calls the callback (or `""` in tests). `onSubmit` awaits it, sends `{ ...data, recaptchaToken }` and always calls `grecaptcha.reset()` in `finally`, because a token is valid only once. The token is not part of the form (nor of zod or `defaultValues`): it is requested right when submitting.
+
+## 4. `vite-env.d.ts`
+
+TypeScript does not know `window.grecaptcha`, so declare a `Grecaptcha` interface with `ready`, `render`, `execute` and `reset`, and add `grecaptcha?: Grecaptcha` to `Window`.
+
+## 5. The "CAPTCHA not passed" scenario
+
+There is no checkbox to leave unticked. The scenario is: the API receives a token that Google does not accept and answers 400 with "Confirma que no eres un robot". It is tested in the API with a fake `RecaptchaService`.
+
+## The API
+
+`RecaptchaService` does a `fetch` to `https://www.google.com/recaptcha/api/siteverify` with `RECAPTCHA_SECRET` and the token, and checks `success`. No libraries.
+
+## Variables
+
+| Where | Variable |
+|---|---|
+| `shop/.env` (local) and the GitHub environment (`RECAPTCHA_SITE_KEY`, passed on by `deploy.yml`) | `VITE_RECAPTCHA_SITE_KEY` |
+| `api/.env` (local) and Render | `RECAPTCHA_SECRET` |
+
+## Locally
+
+`api/.env.example` and `shop/.env.example` already hold Google's test keys, which always pass (also invisible). Just copy them to `.env`. They carry `# gitleaks:allow` so Gitleaks does not take them for a secret: they are public ([Google FAQ](https://developers.google.com/recaptcha/docs/faq)).
+
+The code samples are in the Spanish section below.
+
+---
+
+[English](#invisible-recaptcha-v2-in-the-shop-the-simple-version) · **Español**
+
 # reCAPTCHA v2 invisible en la tienda, versión sencilla
 
 No hay casilla: Google pone una insignia abajo a la derecha. Al pulsar "Registrarse", Google comprueba al usuario en segundo plano y solo le enseña un reto (las fotos) si sospecha.

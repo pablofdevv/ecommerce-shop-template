@@ -1,6 +1,89 @@
 # Ecommerce Shop
 
-Plantilla de tienda online completa: tienda en React, panel de administración, API en NestJS y base de datos PostgreSQL. Los productos de ejemplo son muebles y se pueden cambiar.
+**English** · [Español](#español)
+
+Live demo: **https://pablofdevv.github.io/ecommerce-shop-template/**
+
+A complete online shop template: React storefront, admin backoffice, NestJS API and a PostgreSQL database. The sample catalogue is a minimalist tech store with SVG product cards, and it is easy to replace.
+
+| Folder | What it is |
+|---|---|
+| [`api/`](api) | NestJS API + PostgreSQL |
+| [`shop/`](shop) | Storefront (React) |
+| [`backoffice/`](backoffice) | Admin panel (React) |
+| [`packages/ui/`](packages/ui) | Own component library (`@ecommerce-shop/ui`), shared by the shop and the backoffice |
+| [`database/`](database) | Tables and test data (SQL) |
+| [`e2e/`](e2e) | End-to-end tests with Playwright |
+| [`docs/`](docs) | Class diagram, CI/CD guide, reCAPTCHA and e2e tests (English and Spanish) |
+
+## Live demo
+
+The demo on GitHub Pages has no server: the shop runs in *demo mode* (`VITE_DEMO=true`) and answers the public API calls in the browser with the catalogue of [`shop/scripts/gen-tech-catalog.mjs`](shop/scripts/gen-tech-catalog.mjs). Browsing, filtering and the cart work; sign-in, checkout and the backoffice need the real API.
+
+To change the products, edit the `PRODUCTS` list in that script and run:
+
+```bash
+cd shop
+node scripts/gen-tech-catalog.mjs   # rewrites src/demo/demo-data.json and public/demo/products/*.svg
+```
+
+## Run it locally
+
+You need Node.js 24 and Docker Desktop.
+
+```bash
+docker compose up -d          # PostgreSQL with the test data and Mailpit (fake inbox at http://localhost:8025)
+
+cd api
+cp .env.example .env
+npm install
+npm run start:dev             # http://localhost:3000/docs
+
+cd ../shop                    # in another terminal
+cp .env.example .env
+npm install
+npm run dev                   # http://localhost:5173
+
+cd ../backoffice              # in another terminal
+cp .env.example .env
+npm install
+npm run dev                   # http://localhost:5174
+```
+
+The `.env.example` files already hold values that work locally: just copy them. To start over with the test data: `docker compose down -v && docker compose up -d`.
+
+The test users are in [`database/seed.sql`](database/seed.sql). They all use the password `EcommerceShop123`. It is for development only: change it before publishing anything.
+
+## Security
+
+[Gitleaks](https://github.com/gitleaks/gitleaks) scans every push and pull request, and once a week. To block secrets before they are committed, enable the hook once:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+## Workflow
+
+1. Create a branch from `main`: `git switch -c feature/short-name`.
+2. Code inside the folder that applies.
+3. Before pushing: `npm run format`, `npm run lint` and `npm test` in the folder you touched.
+4. Open a small PR (under 1000 lines, tests not counted) and fill in the template.
+5. Wait for the checks to turn green and fix what they report.
+6. When merged into `main`, the change goes to staging.
+
+## License
+
+[MIT](LICENSE)
+
+---
+
+## Español
+
+[English](#ecommerce-shop) · **Español**
+
+Demo en vivo: **https://pablofdevv.github.io/ecommerce-shop-template/**
+
+Plantilla de tienda online completa: tienda en React, panel de administración, API en NestJS y base de datos PostgreSQL. El catálogo de ejemplo es una tienda de tecnología minimalista con fichas de producto en SVG, y se puede cambiar fácilmente.
 
 | Carpeta | Qué es |
 |---|---|
@@ -10,9 +93,20 @@ Plantilla de tienda online completa: tienda en React, panel de administración, 
 | [`packages/ui/`](packages/ui) | Librería de componentes propia (`@ecommerce-shop/ui`), compartida por la tienda y el backoffice |
 | [`database/`](database) | Tablas y datos de prueba (SQL) |
 | [`e2e/`](e2e) | Tests end-to-end con Playwright |
-| [`docs/`](docs) | Diagrama de clases, guía de CI/CD y tests e2e |
+| [`docs/`](docs) | Diagrama de clases, guía de CI/CD, reCAPTCHA y tests e2e (en inglés y español) |
 
-## Arrancar en local
+### Demo en vivo
+
+La demo de GitHub Pages no tiene servidor: la tienda funciona en *modo demo* (`VITE_DEMO=true`) y responde en el navegador a las llamadas públicas de la API con el catálogo de [`shop/scripts/gen-tech-catalog.mjs`](shop/scripts/gen-tech-catalog.mjs). Se puede navegar, filtrar y usar el carrito; el inicio de sesión, el pago y el backoffice necesitan la API real.
+
+Para cambiar los productos, edita la lista `PRODUCTS` de ese script y ejecuta:
+
+```bash
+cd shop
+node scripts/gen-tech-catalog.mjs   # reescribe src/demo/demo-data.json y public/demo/products/*.svg
+```
+
+### Arrancar en local
 
 Necesitas Node.js 24 y Docker Desktop.
 
@@ -39,7 +133,15 @@ Los `.env.example` ya traen valores que funcionan en local: basta con copiarlos.
 
 Los usuarios de prueba están en [`database/seed.sql`](database/seed.sql). Todos usan la contraseña `EcommerceShop123`. Es solo para desarrollo: cámbiala antes de publicar nada.
 
-## Flujo de trabajo
+### Seguridad
+
+[Gitleaks](https://github.com/gitleaks/gitleaks) revisa cada push y cada pull request, y una vez por semana. Para bloquear secretos antes de hacer el commit, activa el hook una vez:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+### Flujo de trabajo
 
 1. Crea una rama desde `main`: `git switch -c feature/nombre-corto`.
 2. Programa dentro de la carpeta que corresponda.
@@ -48,6 +150,6 @@ Los usuarios de prueba están en [`database/seed.sql`](database/seed.sql). Todos
 5. Espera a que los checks salgan en verde y corrige lo que haga falta.
 6. Al fusionar en `main`, el cambio sale en staging.
 
-## Licencia
+### Licencia
 
 [MIT](LICENSE)

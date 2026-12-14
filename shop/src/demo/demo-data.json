@@ -1,1148 +1,498 @@
 {
   "categories": [
     {
-      "id": "c0000000-0000-4000-8000-000000000001",
-      "name": "Sillas"
+      "id": "c-audio",
+      "name": "Audio"
     },
     {
-      "id": "c0000000-0000-4000-8000-000000000002",
-      "name": "Mesas"
+      "id": "c-ordenadores",
+      "name": "Ordenadores"
     },
     {
-      "id": "c0000000-0000-4000-8000-000000000003",
-      "name": "Sofás"
+      "id": "c-moviles",
+      "name": "Móviles y tablets"
     },
     {
-      "id": "c0000000-0000-4000-8000-000000000004",
-      "name": "Lámparas"
+      "id": "c-foto",
+      "name": "Foto y vídeo"
     },
     {
-      "id": "c0000000-0000-4000-8000-000000000005",
-      "name": "Dormitorio"
+      "id": "c-energia",
+      "name": "Energía"
     },
     {
-      "id": "c0000000-0000-4000-8000-000000000006",
-      "name": "Decoración"
+      "id": "c-escritorio",
+      "name": "Escritorio"
     }
   ],
   "products": [
     {
-      "id": "d0000000-0000-4000-8000-000000000001",
-      "categoryId": "c0000000-0000-4000-8000-000000000001",
-      "categoryName": "Sillas",
-      "title": "Silla Nora",
-      "description": "Silla de diseño con asiento envolvente blanco y patas de madera.",
-      "sku": "ECS-SIL-001",
-      "basePrice": 100,
-      "taxRate": 21,
-      "stock": 5,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/silla-nora-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/silla-nora-1.jpg",
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/silla-nora-2.jpg"
-      ]
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000002",
-      "categoryId": "c0000000-0000-4000-8000-000000000001",
-      "categoryName": "Sillas",
-      "title": "Silla Leviosa",
-      "description": "Silla de comedor tapizada en gris claro.",
-      "sku": "ECS-SIL-002",
-      "basePrice": 65,
-      "taxRate": 21,
-      "stock": 12,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/silla-leviosa-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/silla-leviosa-1.jpg"
-      ]
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000003",
-      "categoryId": "c0000000-0000-4000-8000-000000000001",
-      "categoryName": "Sillas",
-      "title": "Taburete Lolito",
-      "description": "Taburete bajo de madera de abedul. Agotado.",
-      "sku": "ECS-TAB-003",
-      "basePrice": 45,
-      "taxRate": 21,
-      "stock": 0,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/taburete-lolito-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/taburete-lolito-1.jpg",
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/taburete-lolito-2.jpg"
-      ]
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000004",
-      "categoryId": "c0000000-0000-4000-8000-000000000001",
-      "categoryName": "Sillas",
-      "title": "Silla Respira",
-      "description": "Silla blanca nórdica con patas de madera.",
-      "sku": "ECS-SIL-004",
-      "basePrice": 80,
-      "taxRate": 21,
-      "stock": 8,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/silla-respira-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/silla-respira-1.jpg"
-      ]
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000005",
-      "categoryId": "c0000000-0000-4000-8000-000000000001",
-      "categoryName": "Sillas",
-      "title": "Sillón Grifo",
-      "description": "Sillón orejero de terciopelo azul.",
-      "sku": "ECS-SIL-005",
-      "basePrice": 190,
-      "taxRate": 21,
-      "stock": 2,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/sillon-grifo-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/sillon-grifo-1.jpg",
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/sillon-grifo-2.jpg"
-      ]
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000006",
-      "categoryId": "c0000000-0000-4000-8000-000000000002",
-      "categoryName": "Mesas",
-      "title": "Mesa Asgaard",
-      "description": "Mesa de comedor extensible para 6 personas.",
-      "sku": "ECS-MES-006",
-      "basePrice": 250,
-      "taxRate": 21,
-      "stock": 3,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/mesa-asgaard-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/mesa-asgaard-1.jpg",
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/mesa-asgaard-2.jpg"
-      ]
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000007",
-      "categoryId": "c0000000-0000-4000-8000-000000000002",
-      "categoryName": "Mesas",
-      "title": "Mesa Nube",
-      "description": "Mesa de centro redonda de nogal.",
-      "sku": "ECS-MES-007",
-      "basePrice": 120,
-      "taxRate": 21,
-      "stock": 6,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/mesa-nube-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/mesa-nube-1.jpg"
-      ]
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000008",
-      "categoryId": "c0000000-0000-4000-8000-000000000002",
-      "categoryName": "Mesas",
-      "title": "Mesa Pingky",
-      "description": "Mesa auxiliar redonda de madera, de tres patas.",
-      "sku": "ECS-MES-008",
-      "basePrice": 75,
-      "taxRate": 21,
-      "stock": 10,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/mesa-pingky-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/mesa-pingky-1.jpg"
-      ]
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000009",
-      "categoryId": "c0000000-0000-4000-8000-000000000002",
-      "categoryName": "Mesas",
-      "title": "Mesa Potty",
-      "description": "Mesa de comedor blanca para 4 personas.",
-      "sku": "ECS-MES-009",
-      "basePrice": 310,
-      "taxRate": 21,
-      "stock": 1,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/mesa-potty-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/mesa-potty-1.jpg"
-      ]
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000010",
-      "categoryId": "c0000000-0000-4000-8000-000000000002",
-      "categoryName": "Mesas",
-      "title": "Escritorio Bolt",
-      "description": "Escritorio blanco largo con espacio para dos.",
-      "sku": "ECS-ESC-010",
-      "basePrice": 160,
-      "taxRate": 21,
-      "stock": 7,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/escritorio-bolt-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/escritorio-bolt-1.jpg"
-      ]
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000011",
-      "categoryId": "c0000000-0000-4000-8000-000000000003",
-      "categoryName": "Sofás",
-      "title": "Sofá Asgaard",
-      "description": "Sofá de tres plazas en lino beige.",
-      "sku": "ECS-SOF-011",
-      "basePrice": 890,
-      "taxRate": 21,
-      "stock": 2,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/sofa-asgaard-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/sofa-asgaard-1.jpg",
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/sofa-asgaard-2.jpg"
-      ]
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000012",
-      "categoryId": "c0000000-0000-4000-8000-000000000003",
-      "categoryName": "Sofás",
-      "title": "Sofá Kimbra",
-      "description": "Sofá modular blanco con chaise longue.",
-      "sku": "ECS-SOF-012",
-      "basePrice": 640,
-      "taxRate": 21,
-      "stock": 4,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/sofa-kimbra-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/sofa-kimbra-1.jpg",
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/sofa-kimbra-2.jpg"
-      ]
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000013",
-      "categoryId": "c0000000-0000-4000-8000-000000000003",
-      "categoryName": "Sofás",
-      "title": "Sofá Bubble",
-      "description": "Sofá de dos plazas con tapizado de flores. Agotado.",
-      "sku": "ECS-SOF-013",
-      "basePrice": 280,
-      "taxRate": 21,
-      "stock": 0,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/sofa-bubble-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/sofa-bubble-1.jpg"
-      ]
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000016",
-      "categoryId": "c0000000-0000-4000-8000-000000000004",
-      "categoryName": "Lámparas",
-      "title": "Lámpara Luna",
-      "description": "Lámpara de techo industrial blanca.",
-      "sku": "ECS-LAM-016",
-      "basePrice": 89,
-      "taxRate": 21,
-      "stock": 15,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/lampara-luna-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/lampara-luna-1.jpg"
-      ]
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000017",
-      "categoryId": "c0000000-0000-4000-8000-000000000004",
-      "categoryName": "Lámparas",
-      "title": "Lámpara Faro",
-      "description": "Lámpara de pie con pantalla blanca.",
-      "sku": "ECS-LAM-017",
-      "basePrice": 135,
-      "taxRate": 21,
-      "stock": 5,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/lampara-faro-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/lampara-faro-1.jpg"
-      ]
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000018",
-      "categoryId": "c0000000-0000-4000-8000-000000000004",
-      "categoryName": "Lámparas",
-      "title": "Flexo Duna",
-      "description": "Lámpara de lectura con brazo negro.",
-      "sku": "ECS-FLE-018",
-      "basePrice": 39,
-      "taxRate": 21,
-      "stock": 20,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/flexo-duna-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/flexo-duna-1.jpg"
-      ]
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000019",
-      "categoryId": "c0000000-0000-4000-8000-000000000005",
-      "categoryName": "Dormitorio",
-      "title": "Cama Ottawa",
-      "description": "Cama de matrimonio con cabecero tapizado.",
-      "sku": "ECS-CAM-019",
-      "basePrice": 450,
-      "taxRate": 21,
-      "stock": 3,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/cama-ottawa-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/cama-ottawa-1.jpg",
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/cama-ottawa-2.jpg"
-      ]
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000020",
-      "categoryId": "c0000000-0000-4000-8000-000000000005",
-      "categoryName": "Dormitorio",
-      "title": "Banco Kioto",
-      "description": "Banco bajo blanco para el dormitorio.",
-      "sku": "ECS-BAN-020",
-      "basePrice": 70,
-      "taxRate": 21,
-      "stock": 11,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/banco-kioto-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/banco-kioto-1.jpg"
-      ]
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000021",
-      "categoryId": "c0000000-0000-4000-8000-000000000005",
-      "categoryName": "Dormitorio",
-      "title": "Cómoda Oslo",
-      "description": "Cómoda de madera clara con dos cajones.",
-      "sku": "ECS-COM-021",
-      "basePrice": 230,
-      "taxRate": 21,
-      "stock": 4,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/comoda-oslo-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/comoda-oslo-1.jpg"
-      ]
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000022",
-      "categoryId": "c0000000-0000-4000-8000-000000000005",
-      "categoryName": "Dormitorio",
-      "title": "Funda nórdica Nilo",
-      "description": "Funda nórdica rosa con estampado infantil. Agotada.",
-      "sku": "ECS-FUN-022",
-      "basePrice": 60,
-      "taxRate": 21,
-      "stock": 0,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/funda-nilo-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/funda-nilo-1.jpg"
-      ]
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000023",
-      "categoryId": "c0000000-0000-4000-8000-000000000006",
-      "categoryName": "Decoración",
-      "title": "Espejo Sol",
-      "description": "Espejo rectangular con marco de madera clara.",
-      "sku": "ECS-ESP-023",
-      "basePrice": 95,
-      "taxRate": 21,
-      "stock": 6,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/espejo-sol-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/espejo-sol-1.jpg"
-      ]
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000024",
-      "categoryId": "c0000000-0000-4000-8000-000000000006",
-      "categoryName": "Decoración",
-      "title": "Jarrón Brisa",
-      "description": "Jarrón blanco de cerámica con formas redondas.",
-      "sku": "ECS-JAR-024",
-      "basePrice": 25,
-      "taxRate": 21,
-      "stock": 30,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/jarron-brisa-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/jarron-brisa-1.jpg"
-      ]
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000025",
-      "categoryId": "c0000000-0000-4000-8000-000000000006",
-      "categoryName": "Decoración",
-      "title": "Cojín Coral",
-      "description": "Cojín de algodón 45x45 cm.",
-      "sku": "ECS-COJ-025",
-      "basePrice": 18,
-      "taxRate": 21,
-      "stock": 40,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/cojin-coral-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/cojin-coral-1.jpg"
-      ]
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000026",
-      "categoryId": "c0000000-0000-4000-8000-000000000006",
-      "categoryName": "Decoración",
-      "title": "Alfombra Sahara",
-      "description": "Alfombra de yute de 160x230 cm.",
-      "sku": "ECS-ALF-026",
-      "basePrice": 120,
-      "taxRate": 21,
-      "stock": 5,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/alfombra-sahara-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/alfombra-sahara-1.jpg"
-      ]
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000028",
-      "categoryId": "c0000000-0000-4000-8000-000000000006",
-      "categoryName": "Decoración",
-      "title": "Estantería Lira",
-      "description": "Estantería metálica negra de cinco baldas.",
-      "sku": "ECS-EST-028",
-      "basePrice": 175,
-      "taxRate": 21,
-      "stock": 3,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/estanteria-lira-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/estanteria-lira-1.jpg"
-      ]
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000029",
-      "categoryId": "c0000000-0000-4000-8000-000000000003",
-      "categoryName": "Sofás",
-      "title": "Sofá Chester",
-      "description": "Sofá capitoné de tres plazas en blanco roto.",
-      "sku": "ECS-SOF-029",
-      "basePrice": 720,
-      "taxRate": 21,
-      "stock": 3,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/sofa-chester-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/sofa-chester-1.jpg"
-      ]
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000030",
-      "categoryId": "c0000000-0000-4000-8000-000000000003",
-      "categoryName": "Sofás",
-      "title": "Sofá Otoño",
-      "description": "Sofá de piel color naranja.",
-      "sku": "ECS-SOF-030",
-      "basePrice": 980,
-      "taxRate": 21,
-      "stock": 2,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/sofa-otono-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/sofa-otono-1.jpg"
-      ]
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000031",
-      "categoryId": "c0000000-0000-4000-8000-000000000003",
-      "categoryName": "Sofás",
-      "title": "Conjunto Bali",
-      "description": "Conjunto de exterior: sofá, dos sillones y mesa.",
-      "sku": "ECS-CON-031",
-      "basePrice": 1290,
-      "taxRate": 21,
-      "stock": 1,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/conjunto-bali-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/conjunto-bali-1.jpg",
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/conjunto-bali-2.jpg"
-      ]
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000032",
-      "categoryId": "c0000000-0000-4000-8000-000000000003",
-      "categoryName": "Sofás",
-      "title": "Sillones Cuerda",
-      "description": "Pareja de sillones de exterior de madera y cuerda.",
-      "sku": "ECS-SIL-032",
-      "basePrice": 540,
-      "taxRate": 21,
-      "stock": 4,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/sillones-cuerda-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/sillones-cuerda-1.jpg"
-      ]
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000033",
-      "categoryId": "c0000000-0000-4000-8000-000000000001",
-      "categoryName": "Sillas",
-      "title": "Silla Lena",
-      "description": "Silla de madera maciza con cojín blanco.",
-      "sku": "ECS-SIL-033",
-      "basePrice": 85,
-      "taxRate": 21,
-      "stock": 9,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/silla-lena-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/silla-lena-1.jpg"
-      ]
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000034",
-      "categoryId": "c0000000-0000-4000-8000-000000000001",
-      "categoryName": "Sillas",
-      "title": "Silla Alma",
-      "description": "Silla tapizada en gris con patas de madera.",
-      "sku": "ECS-SIL-034",
-      "basePrice": 110,
-      "taxRate": 21,
-      "stock": 6,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/silla-alma-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/silla-alma-1.jpg"
-      ]
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000035",
-      "categoryId": "c0000000-0000-4000-8000-000000000001",
-      "categoryName": "Sillas",
-      "title": "Taburete Bruma",
-      "description": "Taburete alto de madera para barra de cocina.",
-      "sku": "ECS-TAB-035",
-      "basePrice": 59,
+      "id": "p-001",
+      "categoryId": "c-audio",
+      "categoryName": "Audio",
+      "title": "Auriculares Nimbo",
+      "description": "Auriculares inalámbricos con cancelación de ruido y 40 horas de batería.",
+      "sku": "ECS-AUD-001",
+      "basePrice": 156.2,
       "taxRate": 21,
       "stock": 14,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/taburete-bruma-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/taburete-bruma-1.jpg"
-      ]
+      "imgURL": "demo/products/auriculares-nimbo.svg",
+      "images": ["demo/products/auriculares-nimbo.svg"]
     },
     {
-      "id": "d0000000-0000-4000-8000-000000000036",
-      "categoryId": "c0000000-0000-4000-8000-000000000001",
-      "categoryName": "Sillas",
-      "title": "Mecedora Abril",
-      "description": "Mecedora de madera clara. Agotada.",
-      "sku": "ECS-MEC-036",
-      "basePrice": 210,
+      "id": "p-002",
+      "categoryId": "c-audio",
+      "categoryName": "Audio",
+      "title": "Auriculares Nimbo Air",
+      "description": "Versión ligera, plegable, con micrófono de seis capas para llamadas claras.",
+      "sku": "ECS-AUD-002",
+      "basePrice": 123.14,
       "taxRate": 21,
-      "stock": 0,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/mecedora-abril-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/mecedora-abril-1.jpg"
-      ]
+      "stock": 9,
+      "imgURL": "demo/products/auriculares-nimbo-air.svg",
+      "images": ["demo/products/auriculares-nimbo-air.svg"]
     },
     {
-      "id": "d0000000-0000-4000-8000-000000000038",
-      "categoryId": "c0000000-0000-4000-8000-000000000001",
-      "categoryName": "Sillas",
-      "title": "Butaca Rubí",
-      "description": "Butaca de terciopelo rojo con patas negras.",
-      "sku": "ECS-BUT-038",
-      "basePrice": 260,
-      "taxRate": 21,
-      "stock": 4,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/butaca-rubi-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/butaca-rubi-1.jpg"
-      ]
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000039",
-      "categoryId": "c0000000-0000-4000-8000-000000000001",
-      "categoryName": "Sillas",
-      "title": "Silla Cielo",
-      "description": "Silla tapizada en azul claro con patas de madera.",
-      "sku": "ECS-SIL-039",
-      "basePrice": 95,
-      "taxRate": 21,
-      "stock": 7,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/silla-cielo-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/silla-cielo-1.jpg"
-      ]
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000040",
-      "categoryId": "c0000000-0000-4000-8000-000000000001",
-      "categoryName": "Sillas",
-      "title": "Puf Coco",
-      "description": "Puf redondo de punto grueso.",
-      "sku": "ECS-PUF-040",
-      "basePrice": 39,
+      "id": "p-003",
+      "categoryId": "c-audio",
+      "categoryName": "Audio",
+      "title": "Buds Aura",
+      "description": "Auriculares intrauditivos con estuche de carga y resistencia al agua.",
+      "sku": "ECS-AUD-003",
+      "basePrice": 81.82,
       "taxRate": 21,
       "stock": 25,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/puf-coco-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/puf-coco-1.jpg"
-      ]
+      "imgURL": "demo/products/buds-aura.svg",
+      "images": ["demo/products/buds-aura.svg"]
     },
     {
-      "id": "d0000000-0000-4000-8000-000000000041",
-      "categoryId": "c0000000-0000-4000-8000-000000000002",
-      "categoryName": "Mesas",
-      "title": "Mesa Roble",
-      "description": "Mesa de comedor de roble para 8 personas.",
-      "sku": "ECS-MES-041",
-      "basePrice": 540,
+      "id": "p-004",
+      "categoryId": "c-audio",
+      "categoryName": "Audio",
+      "title": "Buds Aura Pro",
+      "description": "Cancelación de ruido adaptativa y audio espacial.",
+      "sku": "ECS-AUD-004",
+      "basePrice": 114.88,
       "taxRate": 21,
-      "stock": 2,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/mesa-roble-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/mesa-roble-1.jpg"
-      ]
+      "stock": 0,
+      "imgURL": "demo/products/buds-aura-pro.svg",
+      "images": ["demo/products/buds-aura-pro.svg"]
     },
     {
-      "id": "d0000000-0000-4000-8000-000000000042",
-      "categoryId": "c0000000-0000-4000-8000-000000000002",
-      "categoryName": "Mesas",
-      "title": "Mesa Carrara",
-      "description": "Juego de dos mesas de centro de mármol blanco y metal dorado.",
-      "sku": "ECS-MES-042",
-      "basePrice": 330,
+      "id": "p-005",
+      "categoryId": "c-audio",
+      "categoryName": "Audio",
+      "title": "Altavoz Orbe",
+      "description": "Altavoz Bluetooth portátil de sonido 360° y 12 horas de autonomía.",
+      "sku": "ECS-AUD-005",
+      "basePrice": 65.29,
       "taxRate": 21,
-      "stock": 5,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/mesa-carrara-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/mesa-carrara-1.jpg"
-      ]
+      "stock": 32,
+      "imgURL": "demo/products/altavoz-orbe.svg",
+      "images": ["demo/products/altavoz-orbe.svg"]
     },
     {
-      "id": "d0000000-0000-4000-8000-000000000043",
-      "categoryId": "c0000000-0000-4000-8000-000000000002",
-      "categoryName": "Mesas",
-      "title": "Mesas Duo",
-      "description": "Dos mesas auxiliares de madera que se guardan una dentro de otra.",
-      "sku": "ECS-MES-043",
-      "basePrice": 115,
+      "id": "p-006",
+      "categoryId": "c-audio",
+      "categoryName": "Audio",
+      "title": "Altavoz Orbe Max",
+      "description": "Graves profundos y emparejamiento estéreo con otro Orbe.",
+      "sku": "ECS-AUD-006",
+      "basePrice": 106.61,
       "taxRate": 21,
-      "stock": 8,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/mesas-duo-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/mesas-duo-1.jpg"
-      ]
+      "stock": 11,
+      "imgURL": "demo/products/altavoz-orbe-max.svg",
+      "images": ["demo/products/altavoz-orbe-max.svg"]
     },
     {
-      "id": "d0000000-0000-4000-8000-000000000044",
-      "categoryId": "c0000000-0000-4000-8000-000000000002",
-      "categoryName": "Mesas",
-      "title": "Escritorio Fiord",
-      "description": "Escritorio blanco con cajón, estilo nórdico.",
-      "sku": "ECS-ESC-044",
-      "basePrice": 195,
+      "id": "p-007",
+      "categoryId": "c-audio",
+      "categoryName": "Audio",
+      "title": "Micrófono Voz",
+      "description": "Micrófono USB de condensador para podcasts y reuniones.",
+      "sku": "ECS-AUD-007",
+      "basePrice": 98.35,
+      "taxRate": 21,
+      "stock": 7,
+      "imgURL": "demo/products/microfono-voz.svg",
+      "images": ["demo/products/microfono-voz.svg"]
+    },
+    {
+      "id": "p-008",
+      "categoryId": "c-ordenadores",
+      "categoryName": "Ordenadores",
+      "title": "Portátil Ligero 14",
+      "description": "Pantalla de 14 pulgadas, 16 GB de memoria y 1 kg de peso.",
+      "sku": "ECS-ORD-001",
+      "basePrice": 990.91,
       "taxRate": 21,
       "stock": 6,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/escritorio-fiord-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/escritorio-fiord-1.jpg"
-      ]
+      "imgURL": "demo/products/portatil-ligero-14.svg",
+      "images": ["demo/products/portatil-ligero-14.svg"]
     },
     {
-      "id": "d0000000-0000-4000-8000-000000000045",
-      "categoryId": "c0000000-0000-4000-8000-000000000002",
-      "categoryName": "Mesas",
-      "title": "Mesa Olivo",
-      "description": "Mesa plegable de jardín de madera y metal.",
-      "sku": "ECS-MES-045",
-      "basePrice": 89,
-      "taxRate": 21,
-      "stock": 0,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/mesa-olivo-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/mesa-olivo-1.jpg"
-      ]
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000046",
-      "categoryId": "c0000000-0000-4000-8000-000000000002",
-      "categoryName": "Mesas",
-      "title": "Consola Vera",
-      "description": "Consola estrecha de madera para el recibidor.",
-      "sku": "ECS-CON-046",
-      "basePrice": 145,
+      "id": "p-009",
+      "categoryId": "c-ordenadores",
+      "categoryName": "Ordenadores",
+      "title": "Portátil Ligero 16",
+      "description": "Pantalla de 16 pulgadas para trabajo creativo, 32 GB de memoria.",
+      "sku": "ECS-ORD-002",
+      "basePrice": 1238.84,
       "taxRate": 21,
       "stock": 4,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/consola-vera-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/consola-vera-1.jpg"
-      ]
+      "imgURL": "demo/products/portatil-ligero-16.svg",
+      "images": ["demo/products/portatil-ligero-16.svg"]
     },
     {
-      "id": "d0000000-0000-4000-8000-000000000047",
-      "categoryId": "c0000000-0000-4000-8000-000000000002",
-      "categoryName": "Mesas",
-      "title": "Mesa Lago",
-      "description": "Mesa de comedor redonda de madera para 4 personas.",
-      "sku": "ECS-MES-047",
-      "basePrice": 280,
-      "taxRate": 21,
-      "stock": 3,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/mesa-lago-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/mesa-lago-1.jpg"
-      ]
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000048",
-      "categoryId": "c0000000-0000-4000-8000-000000000002",
-      "categoryName": "Mesas",
-      "title": "Escritorio Cumbre",
-      "description": "Escritorio elevable eléctrico para trabajar de pie.",
-      "sku": "ECS-ESC-048",
-      "basePrice": 420,
-      "taxRate": 21,
-      "stock": 2,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/escritorio-cumbre-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/escritorio-cumbre-1.jpg"
-      ]
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000049",
-      "categoryId": "c0000000-0000-4000-8000-000000000003",
-      "categoryName": "Sofás",
-      "title": "Sofá Niebla",
-      "description": "Sofá de tres plazas en gris claro.",
-      "sku": "ECS-SOF-049",
-      "basePrice": 690,
-      "taxRate": 21,
-      "stock": 3,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/sofa-niebla-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/sofa-niebla-1.jpg"
-      ]
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000050",
-      "categoryId": "c0000000-0000-4000-8000-000000000003",
-      "categoryName": "Sofás",
-      "title": "Sofá cama Duo",
-      "description": "Sofá cama gris con base de madera. Agotado.",
-      "sku": "ECS-SOF-050",
-      "basePrice": 760,
-      "taxRate": 21,
-      "stock": 0,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/sofa-cama-duo-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/sofa-cama-duo-1.jpg"
-      ]
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000051",
-      "categoryId": "c0000000-0000-4000-8000-000000000003",
-      "categoryName": "Sofás",
-      "title": "Sofá Esmeralda",
-      "description": "Sofá de terciopelo verde con patas de madera.",
-      "sku": "ECS-SOF-051",
-      "basePrice": 820,
-      "taxRate": 21,
-      "stock": 2,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/sofa-esmeralda-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/sofa-esmeralda-1.jpg"
-      ]
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000052",
-      "categoryId": "c0000000-0000-4000-8000-000000000003",
-      "categoryName": "Sofás",
-      "title": "Sofá Habana",
-      "description": "Sofá capitoné de piel marrón.",
-      "sku": "ECS-SOF-052",
-      "basePrice": 1090,
-      "taxRate": 21,
-      "stock": 1,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/sofa-habana-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/sofa-habana-1.jpg"
-      ]
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000053",
-      "categoryId": "c0000000-0000-4000-8000-000000000003",
-      "categoryName": "Sofás",
-      "title": "Sofá Noche",
-      "description": "Sofá de dos plazas en negro.",
-      "sku": "ECS-SOF-053",
-      "basePrice": 560,
-      "taxRate": 21,
-      "stock": 5,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/sofa-noche-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/sofa-noche-1.jpg"
-      ]
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000054",
-      "categoryId": "c0000000-0000-4000-8000-000000000003",
-      "categoryName": "Sofás",
-      "title": "Sofá Arena",
-      "description": "Sofá de lino beige con respaldo acolchado.",
-      "sku": "ECS-SOF-054",
-      "basePrice": 740,
-      "taxRate": 21,
-      "stock": 3,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/sofa-arena-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/sofa-arena-1.jpg"
-      ]
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000055",
-      "categoryId": "c0000000-0000-4000-8000-000000000003",
-      "categoryName": "Sofás",
-      "title": "Sofá Atlas",
-      "description": "Sofá rinconera gris de cinco plazas.",
-      "sku": "ECS-SOF-055",
-      "basePrice": 1390,
-      "taxRate": 21,
-      "stock": 1,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/sofa-atlas-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/sofa-atlas-1.jpg"
-      ]
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000056",
-      "categoryId": "c0000000-0000-4000-8000-000000000003",
-      "categoryName": "Sofás",
-      "title": "Sofá Mimo",
-      "description": "Sofá de dos plazas en rosa empolvado.",
-      "sku": "ECS-SOF-056",
-      "basePrice": 610,
-      "taxRate": 21,
-      "stock": 4,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/sofa-mimo-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/sofa-mimo-1.jpg"
-      ]
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000057",
-      "categoryId": "c0000000-0000-4000-8000-000000000004",
-      "categoryName": "Lámparas",
-      "title": "Lámpara Gota",
-      "description": "Lámpara de techo colgante de color cobre.",
-      "sku": "ECS-LAM-057",
-      "basePrice": 75,
+      "id": "p-010",
+      "categoryId": "c-ordenadores",
+      "categoryName": "Ordenadores",
+      "title": "Monitor Lienzo 27",
+      "description": "Panel QHD de 27 pulgadas con calibración de color de fábrica.",
+      "sku": "ECS-ORD-003",
+      "basePrice": 288.43,
       "taxRate": 21,
       "stock": 12,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/lampara-gota-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/lampara-gota-1.jpg"
-      ]
+      "imgURL": "demo/products/monitor-lienzo-27.svg",
+      "images": ["demo/products/monitor-lienzo-27.svg"]
     },
     {
-      "id": "d0000000-0000-4000-8000-000000000058",
-      "categoryId": "c0000000-0000-4000-8000-000000000004",
-      "categoryName": "Lámparas",
-      "title": "Lámpara Grúa",
-      "description": "Lámpara de pie de metal gris con brazo.",
-      "sku": "ECS-LAM-058",
-      "basePrice": 99,
+      "id": "p-011",
+      "categoryId": "c-ordenadores",
+      "categoryName": "Ordenadores",
+      "title": "Monitor Lienzo 32 4K",
+      "description": "Panel 4K de 32 pulgadas con conexión USB-C de 90 W.",
+      "sku": "ECS-ORD-004",
+      "basePrice": 453.72,
       "taxRate": 21,
-      "stock": 8,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/lampara-grua-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/lampara-grua-1.jpg"
-      ]
+      "stock": 5,
+      "imgURL": "demo/products/monitor-lienzo-32-4k.svg",
+      "images": ["demo/products/monitor-lienzo-32-4k.svg"]
     },
     {
-      "id": "d0000000-0000-4000-8000-000000000059",
-      "categoryId": "c0000000-0000-4000-8000-000000000004",
-      "categoryName": "Lámparas",
-      "title": "Lámpara Seta",
-      "description": "Lámpara de mesa naranja con forma de seta.",
-      "sku": "ECS-LAM-059",
-      "basePrice": 65,
+      "id": "p-012",
+      "categoryId": "c-ordenadores",
+      "categoryName": "Ordenadores",
+      "title": "Teclado Trazo",
+      "description": "Teclado mecánico compacto con interruptores silenciosos.",
+      "sku": "ECS-ORD-005",
+      "basePrice": 73.55,
       "taxRate": 21,
-      "stock": 10,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/lampara-seta-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/lampara-seta-1.jpg"
-      ]
+      "stock": 40,
+      "imgURL": "demo/products/teclado-trazo.svg",
+      "images": ["demo/products/teclado-trazo.svg"]
     },
     {
-      "id": "d0000000-0000-4000-8000-000000000060",
-      "categoryId": "c0000000-0000-4000-8000-000000000004",
-      "categoryName": "Lámparas",
-      "title": "Aplique Halo",
-      "description": "Aplique de pared negro de luz hacia arriba y abajo.",
-      "sku": "ECS-APL-060",
-      "basePrice": 45,
+      "id": "p-013",
+      "categoryId": "c-ordenadores",
+      "categoryName": "Ordenadores",
+      "title": "Teclado Trazo Full",
+      "description": "Formato completo, retroiluminación blanca y conexión triple.",
+      "sku": "ECS-ORD-006",
+      "basePrice": 90.08,
       "taxRate": 21,
       "stock": 18,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/aplique-halo-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/aplique-halo-1.jpg"
-      ]
+      "imgURL": "demo/products/teclado-trazo-full.svg",
+      "images": ["demo/products/teclado-trazo-full.svg"]
     },
     {
-      "id": "d0000000-0000-4000-8000-000000000061",
-      "categoryId": "c0000000-0000-4000-8000-000000000004",
-      "categoryName": "Lámparas",
-      "title": "Lámpara Cesta",
-      "description": "Lámpara de techo de mimbre trenzado. Agotada.",
-      "sku": "ECS-LAM-061",
-      "basePrice": 85,
-      "taxRate": 21,
-      "stock": 0,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/lampara-cesta-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/lampara-cesta-1.jpg"
-      ]
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000062",
-      "categoryId": "c0000000-0000-4000-8000-000000000004",
-      "categoryName": "Lámparas",
-      "title": "Flexo Cobre",
-      "description": "Flexo de escritorio de color cobre.",
-      "sku": "ECS-FLE-062",
-      "basePrice": 49,
-      "taxRate": 21,
-      "stock": 16,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/flexo-cobre-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/flexo-cobre-1.jpg"
-      ]
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000064",
-      "categoryId": "c0000000-0000-4000-8000-000000000004",
-      "categoryName": "Lámparas",
-      "title": "Lámpara Tierra",
-      "description": "Lámpara de mesa con pie de cerámica blanca.",
-      "sku": "ECS-LAM-064",
-      "basePrice": 69,
-      "taxRate": 21,
-      "stock": 9,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/lampara-tierra-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/lampara-tierra-1.jpg"
-      ]
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000065",
-      "categoryId": "c0000000-0000-4000-8000-000000000005",
-      "categoryName": "Dormitorio",
-      "title": "Cama Pino",
-      "description": "Cama de matrimonio de madera de pino.",
-      "sku": "ECS-CAM-065",
-      "basePrice": 390,
-      "taxRate": 21,
-      "stock": 4,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/cama-pino-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/cama-pino-1.jpg"
-      ]
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000066",
-      "categoryId": "c0000000-0000-4000-8000-000000000005",
-      "categoryName": "Dormitorio",
-      "title": "Mesita Alba",
-      "description": "Mesita de noche azul con un cajón.",
-      "sku": "ECS-MES-066",
-      "basePrice": 89,
-      "taxRate": 21,
-      "stock": 10,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/mesita-alba-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/mesita-alba-1.jpg"
-      ]
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000067",
-      "categoryId": "c0000000-0000-4000-8000-000000000005",
-      "categoryName": "Dormitorio",
-      "title": "Armario Nieve",
-      "description": "Armario blanco de dos puertas.",
-      "sku": "ECS-ARM-067",
-      "basePrice": 480,
-      "taxRate": 21,
-      "stock": 2,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/armario-nieve-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/armario-nieve-1.jpg"
-      ]
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000068",
-      "categoryId": "c0000000-0000-4000-8000-000000000005",
-      "categoryName": "Dormitorio",
-      "title": "Cabecero Sol",
-      "description": "Cabecero de ratán con forma de medio sol.",
-      "sku": "ECS-CAB-068",
-      "basePrice": 160,
-      "taxRate": 21,
-      "stock": 6,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/cabecero-sol-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/cabecero-sol-1.jpg"
-      ]
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000069",
-      "categoryId": "c0000000-0000-4000-8000-000000000005",
-      "categoryName": "Dormitorio",
-      "title": "Cuna Luna",
-      "description": "Cuna blanca de madera con barrotes.",
-      "sku": "ECS-CUN-069",
-      "basePrice": 260,
-      "taxRate": 21,
-      "stock": 3,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/cuna-luna-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/cuna-luna-1.jpg"
-      ]
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000070",
-      "categoryId": "c0000000-0000-4000-8000-000000000005",
-      "categoryName": "Dormitorio",
-      "title": "Sábanas Lino",
-      "description": "Juego de sábanas de lino lavado. Agotado.",
-      "sku": "ECS-SAB-070",
-      "basePrice": 79,
-      "taxRate": 21,
-      "stock": 0,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/sabanas-lino-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/sabanas-lino-1.jpg"
-      ]
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000071",
-      "categoryId": "c0000000-0000-4000-8000-000000000005",
-      "categoryName": "Dormitorio",
-      "title": "Perchero Árbol",
-      "description": "Perchero de pared de madera con cinco ganchos.",
-      "sku": "ECS-PER-071",
-      "basePrice": 35,
-      "taxRate": 21,
-      "stock": 20,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/perchero-arbol-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/perchero-arbol-1.jpg"
-      ]
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000073",
-      "categoryId": "c0000000-0000-4000-8000-000000000006",
-      "categoryName": "Decoración",
-      "title": "Maceta Selva",
-      "description": "Maceta de barro con costilla de Adán.",
-      "sku": "ECS-MAC-073",
-      "basePrice": 34,
-      "taxRate": 21,
-      "stock": 22,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/maceta-selva-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/maceta-selva-1.jpg"
-      ]
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000074",
-      "categoryId": "c0000000-0000-4000-8000-000000000006",
-      "categoryName": "Decoración",
-      "title": "Reloj Tiempo",
-      "description": "Reloj de pared blanco y silencioso.",
-      "sku": "ECS-REL-074",
-      "basePrice": 29,
-      "taxRate": 21,
-      "stock": 35,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/reloj-tiempo-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/reloj-tiempo-1.jpg"
-      ]
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000075",
-      "categoryId": "c0000000-0000-4000-8000-000000000006",
-      "categoryName": "Decoración",
-      "title": "Vela Ámbar",
-      "description": "Vela aromática en vaso de cristal.",
-      "sku": "ECS-VEL-075",
-      "basePrice": 15,
+      "id": "p-014",
+      "categoryId": "c-ordenadores",
+      "categoryName": "Ordenadores",
+      "title": "Ratón Pulso",
+      "description": "Ratón ergonómico de 8000 ppp con batería de tres meses.",
+      "sku": "ECS-ORD-007",
+      "basePrice": 48.76,
       "taxRate": 21,
       "stock": 50,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/vela-ambar-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/vela-ambar-1.jpg"
-      ]
+      "imgURL": "demo/products/raton-pulso.svg",
+      "images": ["demo/products/raton-pulso.svg"]
     },
     {
-      "id": "d0000000-0000-4000-8000-000000000076",
-      "categoryId": "c0000000-0000-4000-8000-000000000006",
-      "categoryName": "Decoración",
-      "title": "Lámina Tarde",
-      "description": "Lámina abstracta en tonos naranja de 50x70 cm.",
-      "sku": "ECS-LAN-076",
-      "basePrice": 42,
+      "id": "p-015",
+      "categoryId": "c-ordenadores",
+      "categoryName": "Ordenadores",
+      "title": "Ratón Pulso Mini",
+      "description": "Formato de viaje, silencioso y con dos modos de conexión.",
+      "sku": "ECS-ORD-008",
+      "basePrice": 40.5,
+      "taxRate": 21,
+      "stock": 22,
+      "imgURL": "demo/products/raton-pulso-mini.svg",
+      "images": ["demo/products/raton-pulso-mini.svg"]
+    },
+    {
+      "id": "p-016",
+      "categoryId": "c-moviles",
+      "categoryName": "Móviles y tablets",
+      "title": "Teléfono Norte 5",
+      "description": "Pantalla OLED de 6,3 pulgadas y cámara dual estabilizada.",
+      "sku": "ECS-MOV-001",
+      "basePrice": 577.69,
       "taxRate": 21,
       "stock": 15,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/lamina-tarde-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/lamina-tarde-1.jpg"
-      ]
+      "imgURL": "demo/products/telefono-norte-5.svg",
+      "images": ["demo/products/telefono-norte-5.svg"]
     },
     {
-      "id": "d0000000-0000-4000-8000-000000000077",
-      "categoryId": "c0000000-0000-4000-8000-000000000006",
-      "categoryName": "Decoración",
-      "title": "Cesta Nido",
-      "description": "Cesta de mimbre con asas.",
-      "sku": "ECS-CES-077",
-      "basePrice": 27,
+      "id": "p-017",
+      "categoryId": "c-moviles",
+      "categoryName": "Móviles y tablets",
+      "title": "Teléfono Norte 5 Lite",
+      "description": "Misma pantalla, procesador eficiente y dos días de batería.",
+      "sku": "ECS-MOV-002",
+      "basePrice": 371.07,
       "taxRate": 21,
-      "stock": 28,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/cesta-nido-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/cesta-nido-1.jpg"
-      ]
+      "stock": 21,
+      "imgURL": "demo/products/telefono-norte-5-lite.svg",
+      "images": ["demo/products/telefono-norte-5-lite.svg"]
     },
     {
-      "id": "d0000000-0000-4000-8000-000000000078",
-      "categoryId": "c0000000-0000-4000-8000-000000000006",
-      "categoryName": "Decoración",
-      "title": "Espejo Aro",
-      "description": "Espejo redondo sin marco de 60 cm.",
-      "sku": "ECS-ESP-078",
-      "basePrice": 79,
+      "id": "p-018",
+      "categoryId": "c-moviles",
+      "categoryName": "Móviles y tablets",
+      "title": "Teléfono Norte Plus",
+      "description": "Pantalla de 6,9 pulgadas y carga rápida de 65 W.",
+      "sku": "ECS-MOV-003",
+      "basePrice": 742.98,
+      "taxRate": 21,
+      "stock": 0,
+      "imgURL": "demo/products/telefono-norte-plus.svg",
+      "images": ["demo/products/telefono-norte-plus.svg"]
+    },
+    {
+      "id": "p-019",
+      "categoryId": "c-moviles",
+      "categoryName": "Móviles y tablets",
+      "title": "Tablet Hoja 11",
+      "description": "Tablet de 11 pulgadas con lápiz magnético incluido.",
+      "sku": "ECS-MOV-004",
+      "basePrice": 354.55,
+      "taxRate": 21,
+      "stock": 13,
+      "imgURL": "demo/products/tablet-hoja-11.svg",
+      "images": ["demo/products/tablet-hoja-11.svg"]
+    },
+    {
+      "id": "p-020",
+      "categoryId": "c-moviles",
+      "categoryName": "Móviles y tablets",
+      "title": "Tablet Hoja 13",
+      "description": "Pantalla de 13 pulgadas para dibujar, leer y trabajar.",
+      "sku": "ECS-MOV-005",
+      "basePrice": 536.36,
+      "taxRate": 21,
+      "stock": 8,
+      "imgURL": "demo/products/tablet-hoja-13.svg",
+      "images": ["demo/products/tablet-hoja-13.svg"]
+    },
+    {
+      "id": "p-021",
+      "categoryId": "c-moviles",
+      "categoryName": "Móviles y tablets",
+      "title": "Reloj Pauta",
+      "description": "Reloj con GPS, pulsómetro y diez días de autonomía.",
+      "sku": "ECS-MOV-006",
+      "basePrice": 189.26,
+      "taxRate": 21,
+      "stock": 17,
+      "imgURL": "demo/products/reloj-pauta.svg",
+      "images": ["demo/products/reloj-pauta.svg"]
+    },
+    {
+      "id": "p-022",
+      "categoryId": "c-moviles",
+      "categoryName": "Móviles y tablets",
+      "title": "Reloj Pauta Titanio",
+      "description": "Caja de titanio y cristal de zafiro.",
+      "sku": "ECS-MOV-007",
+      "basePrice": 288.43,
+      "taxRate": 21,
+      "stock": 5,
+      "imgURL": "demo/products/reloj-pauta-titanio.svg",
+      "images": ["demo/products/reloj-pauta-titanio.svg"]
+    },
+    {
+      "id": "p-023",
+      "categoryId": "c-foto",
+      "categoryName": "Foto y vídeo",
+      "title": "Cámara Visor",
+      "description": "Sensor de 24 megapíxeles, vídeo 4K y estabilización de cinco ejes.",
+      "sku": "ECS-FOT-001",
+      "basePrice": 742.98,
+      "taxRate": 21,
+      "stock": 6,
+      "imgURL": "demo/products/camara-visor.svg",
+      "images": ["demo/products/camara-visor.svg"]
+    },
+    {
+      "id": "p-024",
+      "categoryId": "c-foto",
+      "categoryName": "Foto y vídeo",
+      "title": "Cámara Visor Mini",
+      "description": "Compacta, con objetivo fijo luminoso y conexión inalámbrica.",
+      "sku": "ECS-FOT-002",
+      "basePrice": 495.04,
       "taxRate": 21,
       "stock": 9,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/espejo-aro-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/espejo-aro-1.jpg"
-      ]
+      "imgURL": "demo/products/camara-visor-mini.svg",
+      "images": ["demo/products/camara-visor-mini.svg"]
     },
     {
-      "id": "d0000000-0000-4000-8000-000000000079",
-      "categoryId": "c0000000-0000-4000-8000-000000000006",
-      "categoryName": "Decoración",
-      "title": "Alfombra Bereber",
-      "description": "Alfombra de lana tejida a mano de 200x300 cm.",
-      "sku": "ECS-ALF-079",
-      "basePrice": 350,
+      "id": "p-025",
+      "categoryId": "c-foto",
+      "categoryName": "Foto y vídeo",
+      "title": "Webcam Claro 4K",
+      "description": "Webcam 4K con enfoque automático y cubierta de privacidad.",
+      "sku": "ECS-FOT-003",
+      "basePrice": 106.61,
       "taxRate": 21,
-      "stock": 2,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/alfombra-bereber-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/alfombra-bereber-1.jpg"
-      ]
+      "stock": 27,
+      "imgURL": "demo/products/webcam-claro-4k.svg",
+      "images": ["demo/products/webcam-claro-4k.svg"]
     },
     {
-      "id": "d0000000-0000-4000-8000-000000000080",
-      "categoryId": "c0000000-0000-4000-8000-000000000006",
-      "categoryName": "Decoración",
-      "title": "Jarrón Terracota",
-      "description": "Jarrón de barro cocido color terracota.",
-      "sku": "ECS-JAR-080",
-      "basePrice": 32,
+      "id": "p-026",
+      "categoryId": "c-foto",
+      "categoryName": "Foto y vídeo",
+      "title": "Webcam Claro HD",
+      "description": "Imagen Full HD y micrófono doble para videollamadas.",
+      "sku": "ECS-FOT-004",
+      "basePrice": 57.02,
+      "taxRate": 21,
+      "stock": 35,
+      "imgURL": "demo/products/webcam-claro-hd.svg",
+      "images": ["demo/products/webcam-claro-hd.svg"]
+    },
+    {
+      "id": "p-027",
+      "categoryId": "c-energia",
+      "categoryName": "Energía",
+      "title": "Cargador Rayo 65",
+      "description": "Cargador GaN de 65 W con dos puertos USB-C.",
+      "sku": "ECS-ENE-001",
+      "basePrice": 37.19,
+      "taxRate": 21,
+      "stock": 60,
+      "imgURL": "demo/products/cargador-rayo-65.svg",
+      "images": ["demo/products/cargador-rayo-65.svg"]
+    },
+    {
+      "id": "p-028",
+      "categoryId": "c-energia",
+      "categoryName": "Energía",
+      "title": "Cargador Rayo 140",
+      "description": "Hasta 140 W para portátiles exigentes, tamaño de bolsillo.",
+      "sku": "ECS-ENE-002",
+      "basePrice": 70.25,
+      "taxRate": 21,
+      "stock": 14,
+      "imgURL": "demo/products/cargador-rayo-140.svg",
+      "images": ["demo/products/cargador-rayo-140.svg"]
+    },
+    {
+      "id": "p-029",
+      "categoryId": "c-energia",
+      "categoryName": "Energía",
+      "title": "Batería Reserva 20K",
+      "description": "Batería externa de 20.000 mAh con carga rápida de 30 W.",
+      "sku": "ECS-ENE-003",
+      "basePrice": 48.76,
+      "taxRate": 21,
+      "stock": 28,
+      "imgURL": "demo/products/bateria-reserva-20k.svg",
+      "images": ["demo/products/bateria-reserva-20k.svg"]
+    },
+    {
+      "id": "p-030",
+      "categoryId": "c-energia",
+      "categoryName": "Energía",
+      "title": "Batería Reserva 10K",
+      "description": "Delgada y ligera, 10.000 mAh, puerto USB-C bidireccional.",
+      "sku": "ECS-ENE-004",
+      "basePrice": 32.23,
+      "taxRate": 21,
+      "stock": 0,
+      "imgURL": "demo/products/bateria-reserva-10k.svg",
+      "images": ["demo/products/bateria-reserva-10k.svg"]
+    },
+    {
+      "id": "p-031",
+      "categoryId": "c-escritorio",
+      "categoryName": "Escritorio",
+      "title": "Disco Bloque 1 TB",
+      "description": "SSD externo de 1 TB, 1000 MB/s y carcasa de aluminio.",
+      "sku": "ECS-ESC-001",
+      "basePrice": 81.82,
+      "taxRate": 21,
+      "stock": 33,
+      "imgURL": "demo/products/disco-bloque-1-tb.svg",
+      "images": ["demo/products/disco-bloque-1-tb.svg"]
+    },
+    {
+      "id": "p-032",
+      "categoryId": "c-escritorio",
+      "categoryName": "Escritorio",
+      "title": "Disco Bloque 2 TB",
+      "description": "SSD externo de 2 TB con cifrado por hardware.",
+      "sku": "ECS-ESC-002",
+      "basePrice": 139.67,
+      "taxRate": 21,
+      "stock": 16,
+      "imgURL": "demo/products/disco-bloque-2-tb.svg",
+      "images": ["demo/products/disco-bloque-2-tb.svg"]
+    },
+    {
+      "id": "p-033",
+      "categoryId": "c-escritorio",
+      "categoryName": "Escritorio",
+      "title": "Hub Nexo 7 en 1",
+      "description": "HDMI 4K, lector de tarjetas, USB-A y carga pasante de 100 W.",
+      "sku": "ECS-ESC-003",
+      "basePrice": 57.02,
       "taxRate": 21,
       "stock": 24,
-      "imgURL": "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/jarron-terracota-1.jpg",
-      "images": [
-        "https://raw.githubusercontent.com/pablofdevv/ecommerce-shop-template/main/database/images/jarron-terracota-1.jpg"
-      ]
+      "imgURL": "demo/products/hub-nexo-7-en-1.svg",
+      "images": ["demo/products/hub-nexo-7-en-1.svg"]
+    },
+    {
+      "id": "p-034",
+      "categoryId": "c-escritorio",
+      "categoryName": "Escritorio",
+      "title": "Hub Nexo Dock",
+      "description": "Base con doble pantalla, Ethernet y carga de 96 W.",
+      "sku": "ECS-ESC-004",
+      "basePrice": 156.2,
+      "taxRate": 21,
+      "stock": 8,
+      "imgURL": "demo/products/hub-nexo-dock.svg",
+      "images": ["demo/products/hub-nexo-dock.svg"]
+    },
+    {
+      "id": "p-035",
+      "categoryId": "c-escritorio",
+      "categoryName": "Escritorio",
+      "title": "Lámpara Haz",
+      "description": "Lámpara de escritorio LED con temperatura de color regulable.",
+      "sku": "ECS-ESC-005",
+      "basePrice": 65.29,
+      "taxRate": 21,
+      "stock": 19,
+      "imgURL": "demo/products/lampara-haz.svg",
+      "images": ["demo/products/lampara-haz.svg"]
+    },
+    {
+      "id": "p-036",
+      "categoryId": "c-escritorio",
+      "categoryName": "Escritorio",
+      "title": "Soporte Alto",
+      "description": "Soporte de aluminio plegable para portátil, regulable en altura.",
+      "sku": "ECS-ESC-006",
+      "basePrice": 40.5,
+      "taxRate": 21,
+      "stock": 29,
+      "imgURL": "demo/products/soporte-alto.svg",
+      "images": ["demo/products/soporte-alto.svg"]
     }
   ]
 }

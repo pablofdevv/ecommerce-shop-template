@@ -12,8 +12,8 @@ const BASE = (process.env.SHOP_URL ?? "http://127.0.0.1:4188/ecommerce-shop-temp
 const OUT = fileURLToPath(new URL("../../docs/screenshots/", import.meta.url));
 mkdirSync(OUT, { recursive: true });
 
-const PRODUCT = "products/d0000000-0000-4000-8000-000000000001"; // Silla Nora
-const CATEGORY = "categories/c0000000-0000-4000-8000-000000000003"; // Sofás
+const PRODUCT = "products/p-001"; // Auriculares Nimbo
+const CATEGORY = "categories/c-audio"; // Audio
 
 async function ready(page) {
   await page.waitForLoadState("networkidle");

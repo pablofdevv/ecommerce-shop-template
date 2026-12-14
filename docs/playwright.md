@@ -1,3 +1,65 @@
+# End-to-end tests with Playwright
+
+**English** · [Español](#tests-end-to-end-con-playwright)
+
+## What is Playwright?
+
+A tool that **opens a real browser** and does what a person would do: it visits the site, types into fields, presses buttons and checks what shows up on screen.
+
+```ts
+test("Wrong credentials", async ({ page }) => {
+  await page.goto("/login");                                  // open the page
+  await page.getByLabel("Email").fill("luis@ecommerce-shop.example");   // type
+  await page.getByLabel("Contraseña", { exact: true }).fill("otra");
+  await page.getByRole("button", { name: "Entrar" }).click(); // press
+  await expect(page.getByRole("alert")).toHaveText("Credenciales no válidas"); // check
+});
+```
+
+## What is an end-to-end (e2e) test?
+
+A test that exercises the application **from one end to the other**: web + API + database, all running together.
+
+| Test | What it checks | Example |
+|---|---|---|
+| Unit | One isolated piece | Does the reducer add up the cart correctly? |
+| End-to-end | Everything together, like a user | Does Ana sign in, fill in her address and see "Address saved"? |
+
+## Why is it so popular with AI?
+
+- **AI writes a lot of code very fast.** You need something that quickly confirms the app still works.
+- **Card scenarios turn almost as-is into tests.** *Given / When / Then* becomes `goto`, `fill`, `click` and `expect`, so it is easy to check that the test says the same as the card.
+- **It catches what unit tests miss:** a piece can work alone and break once joined to the others.
+- **AI can also use it to review its own work:** it opens the browser, tries the screen and sees whether it works.
+
+## How it is set up here
+
+- **`e2e/` folder** at the root. With `npm test`, Playwright starts the API, the shop and the backoffice and runs the tests against the seed data.
+- **One test per scenario** of the implemented features: login, catalogue, empty cart, delivery address and order detail.
+- **`test.fixme`**: scenarios that do not work yet. They are skipped. When the feature exists, change `test.fixme` to `test`.
+- **`e2e` job in CI**: it runs on every PR and **blocks**: it is part of `ci-ok`, so a PR with a failing e2e test cannot be merged.
+
+## Good to know
+
+- **The limit of 5 sign-ins per minute.** The tests sign in many times, so each test pretends to be a different computer (`X-Forwarded-For` header in `tests/fixtures.ts`). This only works locally; it cannot be faked on Render.
+- **The tests depend on the seed.** If your database has changed a lot, start from scratch: `docker compose down -v && docker compose up -d`.
+
+## How to run it
+
+```bash
+docker compose up -d        # at the root
+cd e2e
+npm install
+npm run install:browser     # first time only
+npm test                    # or npm run test:ui to watch it in the browser
+```
+
+Docs: https://playwright.dev/docs/intro
+
+---
+
+[English](#end-to-end-tests-with-playwright) · **Español**
+
 # Tests end-to-end con Playwright
 
 ## ¿Qué es Playwright?

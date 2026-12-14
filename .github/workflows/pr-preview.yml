@@ -8,7 +8,6 @@ on:
     paths:
       - "shop/**"
       - "packages/ui/**"
-      - "database/seed.sql"
 
 permissions:
   contents: read
@@ -35,13 +34,13 @@ jobs:
           cache: npm
           cache-dependency-path: shop/package-lock.json
       - run: npm ci
-      - name: Demo data is in sync with database/seed.sql
+      - name: Demo catalogue is in sync with scripts/gen-tech-catalog.mjs
         run: |
-          node scripts/gen-demo-data.mjs
-          git diff --exit-code -- src/demo/demo-data.json || {
-            echo "::error::Run 'node scripts/gen-demo-data.mjs' in shop/ and commit src/demo/demo-data.json"
+          node scripts/gen-tech-catalog.mjs
+          git status --porcelain -- src/demo public/demo | grep -q . && {
+            echo "::error::Run 'node scripts/gen-tech-catalog.mjs' in shop/ and commit src/demo and public/demo"
             exit 1
-          }
+          } || true
       - run: npm run build
       - uses: actions/upload-artifact@v7
         with:

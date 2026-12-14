@@ -1,9 +1,12 @@
 import data from "./demo-data.json";
 
 // Demo mode (VITE_DEMO=true): there is no server, so the public endpoints are answered here,
-// in the browser, with the catalogue of database/seed.sql. Used for the GitHub Pages preview.
+// in the browser, with the tech catalogue of scripts/gen-tech-catalog.mjs. Used for the GitHub Pages preview.
 
 type DemoProduct = (typeof data.products)[number];
+
+// The product images are SVG files of public/demo/products, served under the site's base path
+const withBase = (path: string | null) => (path ? import.meta.env.BASE_URL + path : null);
 
 const PAGE_SIZE = 16;
 
@@ -12,7 +15,7 @@ const json = (body: unknown, status = 200) =>
 
 const toCard = (p: DemoProduct) => ({
   id: p.id,
-  imgURL: p.imgURL,
+  imgURL: withBase(p.imgURL),
   title: p.title,
   description: p.description,
   basePrice: p.basePrice,
@@ -46,8 +49,8 @@ function answer(path: string, params: URLSearchParams): Response {
   if (path.startsWith("/products/")) {
     const product = data.products.find((p) => p.id === path.slice("/products/".length));
     if (!product) return json({ message: "Product not found" }, 404);
-    const { categoryId: _categoryId, imgURL: _imgURL, ...detail } = product;
-    return json(detail);
+    const { categoryId: _categoryId, imgURL: _imgURL, images, ...detail } = product;
+    return json({ ...detail, images: images.map((image) => withBase(image)) });
   }
   if (path === "/orders/shipping-cost") return json({ shippingCost: 8 });
   if (path === "/health") return json({ status: "ok", version: "demo", database: "demo" });

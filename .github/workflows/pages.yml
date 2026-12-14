@@ -1,5 +1,5 @@
 # Live demo of the shop on GitHub Pages. It runs in demo mode: the catalogue comes from
-# database/seed.sql and is answered in the browser, so no API or database is needed.
+# shop/scripts/gen-tech-catalog.mjs and is answered in the browser, so no API or database is needed.
 # One-time setup: Settings > Pages > Source: "GitHub Actions" (the repo owner does it once).
 name: pages
 
@@ -9,7 +9,6 @@ on:
     paths:
       - "shop/**"
       - "packages/ui/**"
-      - "database/seed.sql"
       - ".github/workflows/pages.yml"
   workflow_dispatch: # the button: publish again
 
