@@ -188,6 +188,14 @@
   margin: 0;
 }
 
+/* The signature detail: the SKU, set like a part number */
+.sku {
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
+}
+
 .share {
   display: flex;
   align-items: center;

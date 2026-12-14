@@ -6,7 +6,7 @@
 .eyebrow {
   margin-bottom: 12px;
   color: var(--color-muted);
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
 }
 
 .intro h1,
@@ -20,7 +20,7 @@
   max-width: 46ch;
   margin-top: 16px;
   color: var(--color-muted);
-  font-size: 1.0625rem;
+  font-size: 1rem;
 }
 
 .toolbar {

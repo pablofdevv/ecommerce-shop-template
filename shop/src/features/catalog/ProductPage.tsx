@@ -129,7 +129,7 @@ export function ProductPage() {
 
           <dl className={styles.details}>
             <dt>SKU</dt>
-            <dd>{product.sku}</dd>
+            <dd className={styles.sku}>{product.sku}</dd>
             <dt>Categoría</dt>
             <dd>{product.categoryName}</dd>
             <dt>Compartir</dt>

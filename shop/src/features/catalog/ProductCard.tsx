@@ -28,15 +28,17 @@ export function ProductCard({ product, price }: ProductCardProps) {
         )}
       </Link>
 
-      <span className={isSoldOut ? styles.dotOff : styles.dotOn} aria-hidden="true" />
       <h2 className={styles.title}>{title}</h2>
-      <p className={styles.price}>{price}</p>
+      <p className={styles.price}>
+        {price} <span className={styles.vat}>IVA incl.</span>
+      </p>
       <p className={styles.description}>{description}</p>
 
-      <ul className={styles.tags} aria-label="Detalles">
-        <li>{isSoldOut ? "Agotado" : stock <= 5 ? `Quedan ${stock}` : "En stock"}</li>
-        <li>IVA incluido</li>
-      </ul>
+      {(isSoldOut || stock <= 5) && (
+        <p className={isSoldOut ? styles.soldOut : styles.low}>
+          {isSoldOut ? "Agotado" : `Quedan ${stock}`}
+        </p>
+      )}
 
       <div className={styles.actions}>
         <Link to={`/products/${id}`} className={styles.primary}>

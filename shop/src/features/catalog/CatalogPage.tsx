@@ -63,7 +63,7 @@ export function CatalogPage() {
     <>
       <header className={pageStyles.intro}>
         <p className={pageStyles.eyebrow}>Catálogo</p>
-        <TextAnimate as="h1" text="Tecnología esencial." />
+        <TextAnimate as="h1" text="Tecnología esencial" />
         <p className={pageStyles.lead}>
           Dispositivos bien pensados y sin ruido. Elige, compara y añade al carrito.
         </p>
