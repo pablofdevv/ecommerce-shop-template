@@ -24,14 +24,15 @@ describe("AddToCartButton", () => {
     expect(store.getState().cart.items[0].quantity).toBe(2);
   });
 
-  it("shows a message when there is not enough stock", async () => {
+  it("does not let you type more than the stock", async () => {
     const { store } = renderWithProviders(<AddToCartButton product={nora} />);
     const input = screen.getByLabelText("Cantidad");
     await userEvent.clear(input);
     await userEvent.type(input, "6");
+    await userEvent.tab();
+    expect(input).toHaveAttribute("aria-valuenow", "5");
     await userEvent.click(screen.getByRole("button", { name: "Añadir al carrito" }));
-    expect(screen.getByRole("alert")).toHaveTextContent("Solo quedan 5 unidades");
-    expect(store.getState().cart.items).toHaveLength(0);
+    expect(store.getState().cart.items[0].quantity).toBe(5);
   });
 
   it("counts the units already in the cart", async () => {
@@ -47,40 +48,41 @@ describe("AddToCartButton", () => {
     expect(store.getState().cart.items[0].quantity).toBe(4);
   });
 
-  it("shows a message when the quantity is 0", async () => {
+  it("does not let the quantity go below 1", async () => {
     const { store } = renderWithProviders(<AddToCartButton product={nora} />);
     const input = screen.getByLabelText("Cantidad");
     await userEvent.clear(input);
     await userEvent.type(input, "0");
+    await userEvent.tab();
+    expect(input).toHaveAttribute("aria-valuenow", "1");
     await userEvent.click(screen.getByRole("button", { name: "Añadir al carrito" }));
-    expect(screen.getByRole("alert")).toHaveTextContent("La cantidad mínima es 1");
-    expect(store.getState().cart.items).toHaveLength(0);
+    expect(store.getState().cart.items[0].quantity).toBe(1);
   });
 
   it("changes the quantity with the minus and plus buttons", async () => {
     renderWithProviders(<AddToCartButton product={nora} />);
     const input = screen.getByLabelText("Cantidad");
-    const plus = screen.getByRole("button", { name: "Sumar una unidad" });
-    const minus = screen.getByRole("button", { name: "Restar una unidad" });
+    const plus = screen.getByRole("button", { name: "Aumentar cantidad" });
+    const minus = screen.getByRole("button", { name: "Reducir cantidad" });
 
     await userEvent.click(plus);
     await userEvent.click(plus);
-    expect(input).toHaveValue(3);
+    expect(input).toHaveAttribute("aria-valuenow", "3");
 
     await userEvent.click(minus);
-    expect(input).toHaveValue(2);
+    expect(input).toHaveAttribute("aria-valuenow", "2");
   });
 
   it("keeps the quantity between 1 and the stock", async () => {
     renderWithProviders(<AddToCartButton product={nora} />);
     const input = screen.getByLabelText("Cantidad");
 
-    await userEvent.click(screen.getByRole("button", { name: "Restar una unidad" }));
-    expect(input).toHaveValue(1);
+    await userEvent.click(screen.getByRole("button", { name: "Reducir cantidad" }));
+    expect(input).toHaveAttribute("aria-valuenow", "1");
 
     for (let i = 0; i < 6; i++) {
-      await userEvent.click(screen.getByRole("button", { name: "Sumar una unidad" }));
+      await userEvent.click(screen.getByRole("button", { name: "Aumentar cantidad" }));
     }
-    expect(input).toHaveValue(5);
+    expect(input).toHaveAttribute("aria-valuenow", "5");
   });
 });

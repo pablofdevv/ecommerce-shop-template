@@ -4,6 +4,7 @@ import { useAppDispatch, useAppSelector } from "../../app/hooks";
 import { formatEuro, priceWithTax } from "../../lib/money";
 import { itemRemoved, quantityChanged, selectCartTotals } from "../../features/cart/cartSlice";
 import { Drawer, DrawerContent } from "../arc/drawer/drawer";
+import { NumberField } from "../arc/number-field/number-field";
 import EmptyState from "../arc/empty-state/empty-state";
 import { Icon } from "../Icon";
 import styles from "./CartDrawer.module.css";
@@ -51,39 +52,17 @@ export function CartDrawer({ open, onOpenChange }: CartDrawerProps) {
                     <span className={styles.price}>
                       {formatEuro(priceWithTax(line.unitPrice, line.taxRate))}
                     </span>
-                    <div className={styles.quantity}>
-                      <button
-                        type="button"
-                        aria-label={`Menos ${line.productName}`}
-                        disabled={line.quantity <= 1}
-                        onClick={() =>
-                          dispatch(
-                            quantityChanged({
-                              productId: line.productId,
-                              quantity: line.quantity - 1,
-                            }),
-                          )
-                        }
-                      >
-                        −
-                      </button>
-                      <span aria-live="polite">{line.quantity}</span>
-                      <button
-                        type="button"
-                        aria-label={`Más ${line.productName}`}
-                        disabled={line.quantity >= line.stock}
-                        onClick={() =>
-                          dispatch(
-                            quantityChanged({
-                              productId: line.productId,
-                              quantity: line.quantity + 1,
-                            }),
-                          )
-                        }
-                      >
-                        +
-                      </button>
-                    </div>
+                    <NumberField
+                      label="Cantidad"
+                      size="sm"
+                      value={line.quantity}
+                      onValueChange={(quantity) =>
+                        dispatch(quantityChanged({ productId: line.productId, quantity }))
+                      }
+                      min={1}
+                      max={line.stock}
+                      limitHint={false}
+                    />
                   </div>
                   <button
                     type="button"

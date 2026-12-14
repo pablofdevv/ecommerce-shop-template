@@ -128,40 +128,6 @@
   margin-top: 8px;
 }
 
-.addToCart form > div {
-  display: flex;
-  align-items: center;
-  height: 56px;
-  padding: 0 8px;
-  border: 1px solid var(--color-muted);
-  border-radius: 0;
-}
-
-.addToCart form > div button {
-  width: 32px;
-  height: 100%;
-  border: none;
-  background: none;
-  font: inherit;
-  font-size: 1.125rem;
-  cursor: pointer;
-}
-
-.addToCart input {
-  width: 40px;
-  border: none;
-  background: none;
-  font: inherit;
-  text-align: center;
-  appearance: textfield;
-}
-
-.addToCart input::-webkit-outer-spin-button,
-.addToCart input::-webkit-inner-spin-button {
-  margin: 0;
-  appearance: none;
-}
-
 .addToCart form > button,
 .disabledButton {
   height: 56px;

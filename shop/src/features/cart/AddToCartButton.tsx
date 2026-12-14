@@ -2,6 +2,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
 import { useAppDispatch, useAppSelector } from "../../app/hooks";
+import { NumberField } from "../../components/arc/number-field/number-field";
 import { announceAdded } from "../../lib/addedToast";
 import { getAddToCartError, itemAdded, type CartItem } from "./cartSlice";
 
@@ -17,11 +18,9 @@ export function AddToCartButton({ product }: Props) {
   const dispatch = useAppDispatch();
   const items = useAppSelector((state) => state.cart.items);
   const {
-    register,
     handleSubmit,
     setError,
     setValue,
-    getValues,
     control,
     formState: { errors },
   } = useForm<QuantityForm>({
@@ -42,26 +41,17 @@ export function AddToCartButton({ product }: Props) {
     announceAdded(product.productName);
   }
 
-  function changeQuantity(step: number) {
-    const current = getValues("quantity") || 1;
-    setValue("quantity", Math.min(product.stock, Math.max(1, current + step)));
-  }
-
   return (
     <form noValidate onSubmit={handleSubmit(onSubmit)}>
-      <div>
-        <button type="button" aria-label="Restar una unidad" onClick={() => changeQuantity(-1)}>
-          −
-        </button>
-        <input
-          type="number"
-          aria-label="Cantidad"
-          {...register("quantity", { valueAsNumber: true })}
-        />
-        <button type="button" aria-label="Sumar una unidad" onClick={() => changeQuantity(1)}>
-          +
-        </button>
-      </div>
+      <NumberField
+        label="Cantidad"
+        size="lg"
+        value={quantity || 1}
+        onValueChange={(value) => setValue("quantity", value)}
+        min={1}
+        max={product.stock}
+        limitHint={false}
+      />
       <button type="submit" aria-disabled={isOverStock}>
         Añadir al carrito
       </button>
