@@ -1,0 +1,251 @@
+@import "../../styles/breakpoints.css";
+
+/* Only what is special about Orders. Title, search, table and badges: components/Table */
+/* Mobile first: on phones every order is a card; from --tablet it is a table */
+/* No container of its own: the margins and the width come from <main>, like Products */
+
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.customerEmail,
+.time,
+.productsCount,
+.feedback,
+.footer {
+  font-size: 13px;
+  color: var(--color-text-soft);
+}
+
+/* Date box: looks like the search box */
+.dates {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font-size: 14px;
+}
+
+.dateInput {
+  cursor: pointer;
+}
+
+/* The whole input opens the calendar (showPicker), so the browser icon is not needed */
+.dateInput::-webkit-calendar-picker-indicator {
+  display: none;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: var(--radius);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-strong);
+  background-color: var(--color-gray-bg);
+  cursor: pointer;
+}
+
+.tab:hover {
+  opacity: 0.85;
+}
+
+/* Each tab has the same background as its badge */
+.tabPending {
+  background-color: var(--color-warning-bg);
+}
+.tabShipped {
+  background-color: var(--color-info-bg);
+}
+.tabDelivered {
+  background-color: var(--color-success-bg);
+}
+.tabCancelled {
+  background-color: var(--color-danger-bg);
+}
+
+.tabActive {
+  background-color: var(--color-primary-dark);
+  color: var(--color-bg);
+}
+
+.tabCount {
+  min-width: 22px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background-color: var(--color-bg);
+  font-size: 12px;
+  text-align: center;
+}
+
+.tabActive .tabCount {
+  color: var(--color-text-strong);
+}
+
+/* The order card on mobile (display: grid and the border come from table.row) */
+.orderRow {
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "id status"
+    "customer total"
+    "products products"
+    "date actions";
+}
+
+.cellId {
+  grid-area: id;
+}
+.cellCustomer {
+  grid-area: customer;
+  min-width: 0;
+}
+.cellDate {
+  grid-area: date;
+}
+/* The flex goes inside the cell: on the td it would break the table from --tablet */
+.dateTime {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.cellProducts {
+  grid-area: products;
+}
+.cellTotal {
+  grid-area: total;
+  justify-self: end;
+}
+.cellStatus {
+  grid-area: status;
+  justify-self: end;
+}
+.cellActions {
+  grid-area: actions;
+  justify-self: end; /* the button on the right of the date */
+}
+
+.cellId,
+.cellTotal,
+.customerName {
+  font-weight: 600;
+  color: var(--color-text-strong);
+  white-space: nowrap;
+}
+
+.customerName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.customerEmail,
+.time {
+  font-size: 12px;
+}
+
+.products {
+  display: flex;
+  align-items: center; /* photos and "N productos" side by side */
+  gap: 12px;
+}
+
+.thumbs {
+  display: flex;
+  gap: 6px;
+}
+
+.thumb {
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+}
+
+.thumbMore {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-gray-bg);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-soft);
+}
+
+.detailsButton {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  font-size: 14px;
+  color: var(--color-text-strong);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.detailsButton:hover {
+  background-color: var(--color-table-head);
+}
+
+.feedback {
+  padding: 24px 16px;
+  text-align: center;
+}
+
+.feedbackError {
+  color: var(--color-danger);
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+@media (--tablet) {
+  .filters {
+    flex-direction: row;
+  }
+  .search {
+    flex: 1;
+  }
+  .footer {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+  .thumb {
+    width: 48px;
+    height: 48px;
+  }
+  .products {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+}
+
+/* Title on the left, search and dates on the right (like the design) */
+@media (--desktop) {
+  .products {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+  }
+}

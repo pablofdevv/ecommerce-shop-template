@@ -1,0 +1,193 @@
+@import "../../styles/breakpoints.css";
+
+/* Móvil primero: logo e iconos en la primera línea, el menú baja a la segunda */
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  padding: 12px 16px;
+  background: var(--color-bg);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: Montserrat, sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: #000;
+  text-decoration: none;
+}
+
+.logo img {
+  width: 36px;
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 20px;
+  order: 3;
+  width: 100%;
+}
+
+.menu a {
+  color: #000;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.menu a:hover {
+  color: var(--color-primary);
+}
+
+.icons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.icons button {
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.icons img {
+  width: 22px;
+  display: block;
+}
+
+.cart {
+  position: relative;
+}
+
+.badge {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  min-width: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 11px;
+  text-align: center;
+}
+
+/* Account: icon with the name, and the dropdown under it, aligned to the right */
+.account {
+  position: relative;
+}
+
+.accountButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.accountName {
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+.dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 10;
+  display: grid;
+  gap: 4px;
+  width: 240px;
+  margin-top: 12px;
+  padding: 8px;
+  border-radius: 12px;
+  background: var(--color-bg);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
+}
+
+.identity {
+  display: grid;
+  gap: 2px;
+  padding: 8px 12px 12px;
+  border-bottom: 1px solid var(--color-border);
+  overflow-wrap: anywhere;
+}
+
+.identity span {
+  color: var(--color-muted);
+  font-size: 12px;
+}
+
+/* «Mis pedidos» and «Cerrar sesión» look the same, link or button */
+.icons .item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  text-decoration: none;
+}
+
+.icons .item img {
+  width: 20px;
+}
+
+.item:hover,
+.item:focus-visible {
+  background: var(--color-soft);
+}
+
+/* Escritorio: todo en una línea, con el menú en el centro */
+@media (--desktop) {
+  .header {
+    flex-wrap: nowrap;
+    min-height: 80px;
+    /* Same width as <main>: on a wide screen the side padding grows */
+    padding: 0 max(16px, calc((100% - var(--max-width-content)) / 2 + 16px));
+  }
+
+  .logo {
+    font-size: 30px;
+  }
+
+  .logo img {
+    width: 44px;
+  }
+
+  .menu {
+    order: 0;
+    width: auto;
+    gap: 48px;
+  }
+
+  .icons {
+    gap: 32px;
+  }
+
+  .icons img {
+    width: 24px;
+  }
+}
+
+.icons .searchActive {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin: -7px;
+  border-radius: 50%;
+  background: #f3f4f6;
+}

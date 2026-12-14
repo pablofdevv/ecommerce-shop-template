@@ -1,0 +1,42 @@
+{
+  "name": "@ecommerce-shop/ui",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Ecommerce Shop's own components, shared by the shop and the backoffice",
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "lint": "oxlint --deny-warnings",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "format": "prettier --write \"src/**/*.{ts,tsx,css}\"",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx,css}\""
+  },
+  "peerDependencies": {
+    "@hookform/resolvers": "^6.0.2",
+    "react": "^19.3.1",
+    "react-hook-form": "^7.91.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@hookform/resolvers": "^6.0.2",
+    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.14",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "@vitest/coverage-v8": "^5.1.1",
+    "jsdom": "^29.1.1",
+    "oxlint": "^1.97.0",
+    "prettier": "^3.10.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-hook-form": "^7.91.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.0.5",
+    "zod": "^4.6.7"
+  }
+}

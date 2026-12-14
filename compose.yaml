@@ -1,0 +1,28 @@
+# Local database and fake mailbox: docker compose up -d
+# The first time it starts, it runs database/schema.sql and database/seed.sql.
+# To start again from zero: docker compose down -v && docker compose up -d
+services:
+  postgres:
+    image: postgres:17
+    container_name: ecommerce-shop-postgres
+    environment:
+      POSTGRES_USER: ecommerce_shop
+      POSTGRES_PASSWORD: ecommerce_shop_dev_123 # only for your computer
+      POSTGRES_DB: ecommerce_shop
+    ports:
+      - "5432:5432"
+    volumes:
+      - ecommerce-shop-data:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./database/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+
+  # Fake mailbox for local: the API sends the emails here and they never reach
+  # anybody. Read them at http://localhost:8025
+  mailpit:
+    image: axllent/mailpit:v1.34
+    container_name: ecommerce-shop-mailpit
+    ports:
+      - "8025:8025"
+
+volumes:
+  ecommerce-shop-data:

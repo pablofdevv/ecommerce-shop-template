@@ -1,0 +1,167 @@
+@import "../../styles/breakpoints.css";
+
+/* Only what is special about Customers. Title, search, table and badges: components/Table */
+/* Mobile first: on phones every account is a card; from --tablet it is a table */
+/* No container of its own: the margins and the width come from <main>, like Products */
+
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.statusFilter {
+  padding: 10px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font: inherit;
+  font-size: 14px;
+  background-color: var(--color-bg);
+}
+
+.feedback {
+  padding: 24px 16px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--color-text-soft);
+}
+
+.feedbackError {
+  color: var(--color-danger);
+}
+
+.customerRow {
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "customer status"
+    "email email"
+    "phone role"
+    "orders spent";
+}
+
+.cellCustomer {
+  grid-area: customer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.cellEmail {
+  grid-area: email;
+  overflow-wrap: anywhere;
+}
+
+.cellPhone {
+  grid-area: phone;
+}
+
+.cellRole {
+  grid-area: role;
+  justify-self: end;
+}
+
+.cellStatus {
+  grid-area: status;
+  justify-self: end;
+}
+
+.cellOrders {
+  grid-area: orders;
+}
+
+.cellSpent {
+  grid-area: spent;
+  justify-self: end;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.mobileLabel {
+  font-weight: 400;
+  color: var(--color-text-soft);
+}
+
+.avatar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-soft);
+  background-color: var(--color-gray-bg);
+}
+
+.customerText {
+  min-width: 0;
+}
+
+.customerName {
+  font-weight: 600;
+  color: var(--color-text-strong);
+  text-decoration: none;
+}
+
+.customerName:hover {
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+}
+
+.joined,
+.cellEmail,
+.cellPhone,
+.cellRole,
+.cellOrders {
+  font-size: 13px;
+  color: var(--color-text-soft);
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--color-text-soft);
+}
+
+@media (--tablet) {
+  .filters {
+    flex-direction: row;
+  }
+
+  .search {
+    flex: 1;
+  }
+
+  .cellCustomer {
+    display: table-cell;
+    vertical-align: middle;
+  }
+
+  .avatar {
+    display: inline-flex;
+    margin-right: 12px;
+    vertical-align: middle;
+  }
+
+  .customerText {
+    display: inline-block;
+    vertical-align: middle;
+  }
+
+  .mobileLabel {
+    display: none;
+  }
+
+  .footer {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}

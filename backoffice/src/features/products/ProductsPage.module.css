@@ -1,0 +1,129 @@
+@import "../../styles/breakpoints.css";
+
+/* Only what is special about Products: the shared list styles are in components/Table */
+
+.addButton {
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--color-primary-dark);
+  color: var(--color-bg);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Filters: search box + 3 selects */
+.filtersSearch {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 16px;
+  margin-top: 24px;
+  margin-bottom: 24px;
+}
+
+.searchBox {
+  flex: 1;
+}
+
+.field {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  font-size: 16px;
+  text-align: left;
+  background: var(--color-bg);
+}
+
+/* Mobile card: photo on the left; name and SKU; price, stock and status in a row */
+.productRow {
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas:
+    "img name name"
+    "price stock status"
+    ". . actions";
+}
+
+.productRow img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.cellImage {
+  grid-area: img;
+}
+
+.cellName {
+  grid-area: name;
+}
+
+.cellPrice {
+  grid-area: price;
+}
+
+.cellStock {
+  grid-area: stock;
+}
+
+.cellStatus {
+  grid-area: status;
+}
+
+/* The category does not fit in the mobile card */
+.cellCategory {
+  display: none;
+}
+
+.cellActions {
+  grid-area: actions;
+  justify-self: end;
+}
+
+/* Square buttons with an icon (pencil, trash, restore), like in the mockup */
+.editButton,
+.statusButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  background-color: var(--color-gray-bg);
+  color: var(--color-text-strong);
+}
+
+.editButton:hover,
+.statusButton:hover {
+  background-color: var(--color-table-head);
+}
+
+/* A <button> has a border by default; a link does not */
+.statusButton {
+  border: none;
+  cursor: pointer;
+}
+
+/* Pencil and trash / restore side by side */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (--tablet) {
+  .filtersSearch {
+    flex-direction: row;
+  }
+
+  .field {
+    width: 220px;
+  }
+
+  .cellCategory {
+    display: table-cell;
+  }
+}

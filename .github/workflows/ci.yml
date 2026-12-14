@@ -1,0 +1,418 @@
+# CI: runs on every pull request to main (and on every push to main).
+# Each PR only checks the folders it changes (api, shop, backoffice, database, packages/ui).
+# The ruleset of main only requires ONE check: "ci-ok". It is green when every
+# job that had to run passed (the skipped ones do not block).
+name: ci
+
+on:
+  pull_request:
+    branches: [main]
+    # labeled/unlabeled: so that adding the label "big-pr" runs the checks again
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  # In a PR, a new push cancels the old run. In main, never: each merged commit
+  # keeps its own CI result (if not, two quick merges show the first as cancelled).
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # Which folders has this PR changed? The other jobs read the answer.
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      api: ${{ steps.filter.outputs.api }}
+      shop: ${{ steps.filter.outputs.shop }}
+      backoffice: ${{ steps.filter.outputs.backoffice }}
+      database: ${{ steps.filter.outputs.database }}
+      e2e: ${{ steps.filter.outputs.e2e }}
+      ui: ${{ steps.filter.outputs.ui }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Look at the changed files
+        id: filter
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if [ "$EVENT" != "pull_request" ]; then
+            FILES="everything"   # push to main: check everything
+          else
+            FILES=$(git diff --name-only "$BASE" "$HEAD")
+          fi
+          echo "$FILES"
+          # A change in the CI itself (or in the Sonar config) also checks everything
+          ALL=false
+          if [ "$FILES" = "everything" ] || echo "$FILES" | grep -qE '^(\.github/workflows/ci\.yml|sonar-project\.properties)$'; then
+            ALL=true
+          fi
+          for folder in api shop backoffice database e2e; do
+            if [ "$ALL" = true ] || echo "$FILES" | grep -q "^$folder/"; then
+              echo "$folder=true" >> "$GITHUB_OUTPUT"
+              echo "- $folder: yes" >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "$folder=false" >> "$GITHUB_OUTPUT"
+              echo "- $folder: no changes, skipped" >> "$GITHUB_STEP_SUMMARY"
+            fi
+          done
+          # The component library (packages/ui). The shop and the backoffice use it:
+          # if it changes, they are checked again too.
+          if [ "$ALL" = true ] || echo "$FILES" | grep -q "^packages/ui/"; then
+            echo "ui=true" >> "$GITHUB_OUTPUT"
+            echo "- packages/ui: yes (and shop and backoffice)" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "ui=false" >> "$GITHUB_OUTPUT"
+            echo "- packages/ui: no changes, skipped" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+  # Small PRs. Over 1000 changed lines fails. package-lock.json and test files do not
+  # count (the same test files that Sonar excludes), so writing tests is never a problem.
+  # The teacher can add the label "big-pr" to let a big PR pass.
+  pr-size:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Count changed lines
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+          BIG_PR: ${{ contains(github.event.pull_request.labels.*.name, 'big-pr') }}
+        run: |
+          LINES=$(git diff --numstat "$BASE" "$HEAD" -- . ':(exclude)**/package-lock.json' \
+            ':(exclude)**/*.spec.ts' ':(exclude)**/*.e2e-spec.ts' ':(exclude)**/*.test.ts' ':(exclude)**/*.test.tsx' \
+            ':(exclude)**/src/test/**' \
+            | awk '{ added += $1; removed += $2 } END { print added + removed + 0 }')
+          echo "Changed lines: $LINES"
+          echo "### Tamaño de la PR: $LINES líneas (sin contar tests)" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$LINES" -gt 1000 ] && [ "$BIG_PR" != "true" ]; then
+            echo "::error::La PR cambia $LINES líneas sin contar tests (máximo 1000). Pártela en PRs más pequeñas."
+            exit 1
+          fi
+
+  # The API (NestJS)
+  api:
+    needs: changes
+    if: needs.changes.outputs.api == 'true'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: api
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: api/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Dependency audit (npm audit)
+        run: npm audit --audit-level=high --omit=dev
+      - name: Lint
+        run: npm run lint
+      - name: Format (Prettier). If it fails, run "npm run format" and commit
+        run: npm run format:check
+      - name: Build
+        run: npm run build
+      - name: Unit tests with coverage
+        run: npm test -- --coverage
+      - name: Save coverage for Sonar
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-api
+          path: api/coverage/lcov.info
+      - name: Build the Docker image
+        run: docker build -t ecommerce-shop-api:ci .
+      - name: Scan the image with Trivy
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: ecommerce-shop-api:ci
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: "1"
+
+  # The shop (React)
+  shop:
+    needs: changes
+    if: needs.changes.outputs.shop == 'true' || needs.changes.outputs.ui == 'true'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: shop
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: shop/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Dependency audit (npm audit)
+        run: npm audit --audit-level=high --omit=dev
+      - name: HTMLHint
+        run: npx --yes htmlhint@1 "**/*.html" --ignore "node_modules/**,dist/**,coverage/**"
+      - name: Lint
+        run: npm run lint
+      - name: Format (Prettier). If it fails, run "npm run format" and commit
+        run: npm run format:check
+      - name: Build
+        run: npm run build
+      - name: Tests with coverage
+        run: npx vitest run --coverage
+      - name: Save coverage for Sonar
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-shop
+          path: shop/coverage/lcov.info
+
+  # The backoffice (React). Same steps as the shop.
+  backoffice:
+    needs: changes
+    if: needs.changes.outputs.backoffice == 'true' || needs.changes.outputs.ui == 'true'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backoffice
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: backoffice/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Dependency audit (npm audit)
+        run: npm audit --audit-level=high --omit=dev
+      - name: HTMLHint
+        run: npx --yes htmlhint@1 "**/*.html" --ignore "node_modules/**,dist/**,coverage/**"
+      - name: Lint
+        run: npm run lint
+      - name: Format (Prettier). If it fails, run "npm run format" and commit
+        run: npm run format:check
+      - name: Build
+        run: npm run build
+      - name: Tests with coverage
+        run: npx vitest run --coverage
+      - name: Save coverage for Sonar
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-backoffice
+          path: backoffice/coverage/lcov.info
+
+  # Our component library (packages/ui), shared by the shop and the backoffice
+  ui:
+    needs: changes
+    if: needs.changes.outputs.ui == 'true'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/ui
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: packages/ui/package-lock.json
+      - name: Install dependencies (without running install scripts)
+        run: npm ci --ignore-scripts
+      - name: Lint
+        run: npm run lint
+      - name: Format (Prettier). If it fails, run "npm run format" and commit
+        run: npm run format:check
+      - name: Types (TypeScript)
+        run: npm run typecheck
+      - name: Tests with coverage
+        run: npm test -- --coverage
+      - name: Save coverage for Sonar
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-ui
+          path: packages/ui/coverage/lcov.info
+
+  # The SQL: loads schema.sql and seed.sql into an empty PostgreSQL 17
+  database:
+    needs: changes
+    if: needs.changes.outputs.database == 'true'
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: ecommerce_shop
+          POSTGRES_PASSWORD: ecommerce_shop_ci
+          POSTGRES_DB: ecommerce_shop
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ecommerce_shop"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Load schema.sql and seed.sql
+        env:
+          PGPASSWORD: ecommerce_shop_ci
+        run: |
+          psql -h localhost -U ecommerce_shop -d ecommerce_shop -v ON_ERROR_STOP=1 -q \
+            -f database/schema.sql -f database/seed.sql
+          psql -h localhost -U ecommerce_shop -d ecommerce_shop -c \
+            "SELECT (SELECT count(*) FROM users) AS users, (SELECT count(*) FROM products) AS products, (SELECT count(*) FROM orders) AS orders;"
+
+  # Tests end-to-end (Playwright, folder e2e/): the shop and the backoffice in a real
+  # browser, against the API and the database of the seed. Runs if anything that the
+  # webs use has changed. It blocks: it is in the "needs" of ci-ok, so a PR with a
+  # failing e2e test cannot be merged.
+  e2e:
+    needs: changes
+    if: >-
+      needs.changes.outputs.api == 'true' || needs.changes.outputs.shop == 'true'
+      || needs.changes.outputs.backoffice == 'true' || needs.changes.outputs.database == 'true'
+      || needs.changes.outputs.e2e == 'true' || needs.changes.outputs.ui == 'true'
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: ecommerce_shop
+          POSTGRES_DB: ecommerce_shop
+          POSTGRES_HOST_AUTH_METHOD: trust # no password: this database only lives during the job
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ecommerce_shop"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgres://ecommerce_shop@localhost:5432/ecommerce_shop # read by e2e/playwright.config.ts
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            api/package-lock.json
+            shop/package-lock.json
+            backoffice/package-lock.json
+            e2e/package-lock.json
+      - name: Load schema.sql and seed.sql
+        run: |
+          psql -h localhost -U ecommerce_shop -d ecommerce_shop -v ON_ERROR_STOP=1 -q \
+            -f database/schema.sql -f database/seed.sql
+      - name: Install dependencies (api, shop, backoffice and e2e)
+        run: |
+          for folder in api shop backoffice e2e; do
+            npm ci --prefix "$folder"
+          done
+      - name: Install the browser (Chromium)
+        working-directory: e2e
+        run: npm run install:browser
+      - name: Tests end-to-end (Playwright starts the API, the shop and the backoffice)
+        working-directory: e2e
+        run: npm test
+      - name: Save the report (open index.html to see what failed, with screenshots)
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: e2e/playwright-report
+
+  # Code quality with SonarQube Cloud (OSS plan, public repo).
+  # Skipped until the variable SONAR_ENABLED is "true" (see docs/setup-guide.md).
+  sonar:
+    needs: [api, shop, backoffice, ui]
+    if: >-
+      always() && vars.SONAR_ENABLED == 'true'
+      && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled')
+      && contains(needs.*.result, 'success')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # Sonar needs the full history
+      # One download per project, each in its own folder. With a pattern, a single
+      # report lands directly in coverage/ and Sonar does not find it (0 % coverage).
+      - name: Download the coverage of api
+        if: needs.api.result == 'success'
+        uses: actions/download-artifact@v8
+        with:
+          name: coverage-api
+          path: coverage/coverage-api
+      - name: Download the coverage of shop
+        if: needs.shop.result == 'success'
+        uses: actions/download-artifact@v8
+        with:
+          name: coverage-shop
+          path: coverage/coverage-shop
+      - name: Download the coverage of backoffice
+        if: needs.backoffice.result == 'success'
+        uses: actions/download-artifact@v8
+        with:
+          name: coverage-backoffice
+          path: coverage/coverage-backoffice
+      - name: Download the coverage of packages/ui
+        if: needs.ui.result == 'success'
+        uses: actions/download-artifact@v8
+        with:
+          name: coverage-ui
+          path: coverage/coverage-ui
+      - name: Fix the paths of the reports (src/x.ts -> api/src/x.ts)
+        run: |
+          for app in api shop backoffice ui; do
+            FILE="coverage/coverage-$app/lcov.info"
+            FOLDER="$app"
+            if [ "$app" = ui ]; then FOLDER="packages/ui"; fi
+            if [ -f "$FILE" ]; then
+              sed -i "s#^SF:src/#SF:$FOLDER/src/#" "$FILE"
+              echo "Coverage of $FOLDER: $FILE"
+            fi
+          done
+      - name: SonarQube Cloud analysis
+        uses: SonarSource/sonarqube-scan-action@v8
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+
+  # Nobody uploads passwords or tokens (Gitleaks). Always runs.
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Look for secrets with Gitleaks
+        uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # THE check the ruleset requires. Green if nothing failed (skipped = OK).
+  ci-ok:
+    needs: [changes, pr-size, api, shop, backoffice, ui, database, e2e, sonar, secrets]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Did every job that ran pass?
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "Results: $RESULTS"
+          if echo "$RESULTS" | grep -qE 'failure|cancelled'; then
+            echo "::error::Some check failed. Open the red job to see why."
+            exit 1
+          fi
+          echo "All good"

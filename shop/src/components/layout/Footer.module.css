@@ -1,0 +1,63 @@
+@import "../../styles/breakpoints.css";
+
+.footer {
+  border-top: 1px solid rgb(0 0 0 / 17%);
+  padding: 32px 16px 24px;
+}
+
+/* Móvil: columnas una debajo de otra */
+.columns {
+  display: grid;
+  gap: 32px;
+}
+
+.columns section {
+  display: flex;
+  flex-direction: column;
+  gap: 46px;
+}
+
+.columns a {
+  color: #000;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.brand {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.title,
+.muted {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 48px 0 0;
+  padding-top: 35px;
+  border-top: 1px solid rgb(0 0 0 / 17%);
+}
+
+/* Escritorio: 3 columnas */
+@media (--desktop) {
+  .footer {
+    /* Same width as <main>: on a wide screen the side padding grows */
+    padding: 48px max(16px, calc((100% - var(--max-width-content)) / 2 + 16px)) 32px;
+  }
+
+  .columns {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+}
+.muted {
+  max-width: 285px;
+}
