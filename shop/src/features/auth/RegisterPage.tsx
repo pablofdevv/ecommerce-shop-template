@@ -4,12 +4,15 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useRegisterMutation, useResendVerificationMutation } from "./authApi";
-import eyeIcon from "../../assets/icons/eye.svg";
-import truckIcon from "../../assets/icons/truck.svg";
-import heartIcon from "../../assets/icons/heart.svg";
-import boxIcon from "../../assets/icons/box.svg";
-import mailIcon from "../../assets/icons/mail.svg";
 import styles from "./RegisterPage.module.css";
+import { Icon } from "../../components/Icon";
+import {
+  FavouriteIcon,
+  Mail01Icon,
+  Package01Icon,
+  ShippingTruck01Icon,
+  ViewIcon,
+} from "@hugeicons/core-free-icons";
 
 const registerSchema = z
   .object({
@@ -158,7 +161,7 @@ export function RegisterPage() {
       <ul className={styles.benefits}>
         <li>
           <span className={styles.icon}>
-            <img src={truckIcon} alt="" />
+            <Icon icon={ShippingTruck01Icon} size={22} />
           </span>
           <div>
             <strong>Compra rápida y sencilla</strong>
@@ -167,7 +170,7 @@ export function RegisterPage() {
         </li>
         <li>
           <span className={styles.icon}>
-            <img src={heartIcon} alt="" />
+            <Icon icon={FavouriteIcon} size={22} />
           </span>
           <div>
             <strong>Experiencia personalizada</strong>
@@ -176,7 +179,7 @@ export function RegisterPage() {
         </li>
         <li>
           <span className={styles.icon}>
-            <img src={boxIcon} alt="" />
+            <Icon icon={Package01Icon} size={20} />
           </span>
           <div>
             <strong>Sigue tus pedidos</strong>
@@ -194,7 +197,7 @@ export function RegisterPage() {
 
         <div className={`${styles.panel} ${styles.done}`}>
           <span className={styles.doneIcon}>
-            <img src={mailIcon} alt="" />
+            <Icon icon={Mail01Icon} size={22} />
           </span>
           <h1>Revisa tu email</h1>
           <p role="status" className={styles.doneMessage}>
@@ -236,7 +239,7 @@ export function RegisterPage() {
       aria-label={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
       onClick={() => setShowPassword(!showPassword)}
     >
-      <img src={eyeIcon} alt="" />
+      <Icon icon={ViewIcon} size={20} />
     </button>
   );
 

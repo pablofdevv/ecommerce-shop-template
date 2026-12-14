@@ -1,20 +1,24 @@
 import { useState } from "react";
 import { type Category } from "./product";
 import styles from "./CategoryFilterModal.module.css";
-import chairIcon from "../../assets/icons/chair.svg";
-import tableIcon from "../../assets/icons/table.svg";
-import sofaIcon from "../../assets/icons/sofa.svg";
-import lampIcon from "../../assets/icons/lamp.svg";
-import bedIcon from "../../assets/icons/bed.svg";
-import vaseIcon from "../../assets/icons/vase.svg";
+import type { IconSvgElement } from "@hugeicons/react";
+import {
+  Chair01Icon,
+  DiningTableIcon,
+  Sofa01Icon,
+  Lamp01Icon,
+  BedIcon,
+  FlowerPotIcon,
+} from "@hugeicons/core-free-icons";
+import { Icon } from "../../components/Icon";
 
-const categoryIcons: Record<string, string> = {
-  Sillas: chairIcon,
-  Mesas: tableIcon,
-  Sofás: sofaIcon,
-  Lámparas: lampIcon,
-  Dormitorio: bedIcon,
-  Decoración: vaseIcon,
+const categoryIcons: Record<string, IconSvgElement> = {
+  Sillas: Chair01Icon,
+  Mesas: DiningTableIcon,
+  Sofás: Sofa01Icon,
+  Lámparas: Lamp01Icon,
+  Dormitorio: BedIcon,
+  Decoración: FlowerPotIcon,
 };
 
 type CategoryFilterModalProps = {
@@ -62,7 +66,7 @@ export function CategoryFilterModal({
                   onChange={() => toggle(category.id)}
                 />
                 {categoryIcons[category.name] && (
-                  <img src={categoryIcons[category.name]} alt="" className={styles.icon} />
+                  <Icon icon={categoryIcons[category.name]} size={28} strokeWidth={1.25} />
                 )}
                 <span>{category.name}</span>
               </label>

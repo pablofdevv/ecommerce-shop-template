@@ -4,9 +4,8 @@ import { AddToCartButton } from "../cart/AddToCartButton";
 import { formatEuro, priceWithTax } from "../../lib/money";
 import { useGetProductQuery } from "./catalogApi";
 import styles from "./ProductPage.module.css";
-import facebookIcon from "../../assets/icons/facebook.svg";
-import linkedinIcon from "../../assets/icons/linkedin.svg";
-import xIcon from "../../assets/icons/x.svg";
+import { Facebook01Icon, Linkedin01Icon, NewTwitterIcon } from "@hugeicons/core-free-icons";
+import { Icon } from "../../components/Icon";
 
 export function ProductPage() {
   const { productId } = useParams();
@@ -28,15 +27,15 @@ export function ProductPage() {
   const shareLinks = [
     {
       name: "Facebook",
-      icon: facebookIcon,
+      icon: Facebook01Icon,
       href: `https://www.facebook.com/sharer/sharer.php?u=${pageUrl}`,
     },
     {
       name: "LinkedIn",
-      icon: linkedinIcon,
+      icon: Linkedin01Icon,
       href: `https://www.linkedin.com/sharing/share-offsite/?url=${pageUrl}`,
     },
-    { name: "X", icon: xIcon, href: `https://x.com/intent/post?url=${pageUrl}` },
+    { name: "X", icon: NewTwitterIcon, href: `https://x.com/intent/post?url=${pageUrl}` },
   ];
 
   return (
@@ -118,7 +117,7 @@ export function ProductPage() {
                   rel="noopener noreferrer"
                   aria-label={`Compartir en ${link.name}`}
                 >
-                  <img src={link.icon} alt="" />
+                  <Icon icon={link.icon} size={18} />
                 </a>
               ))}
             </dd>

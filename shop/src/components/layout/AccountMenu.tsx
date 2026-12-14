@@ -1,11 +1,14 @@
 import { NavLink } from "react-router";
-import bellIcon from "../../assets/icons/bell.svg";
-import boxIcon from "../../assets/icons/box.svg";
-import lockIcon from "../../assets/icons/lock.svg";
-import logOutIcon from "../../assets/icons/log-out.svg";
-import userIcon from "../../assets/icons/user.svg";
 import { useAccountSession } from "../../features/auth/useAccountSession";
 import styles from "./AccountMenu.module.css";
+import { Icon } from "../Icon";
+import {
+  LockPasswordIcon,
+  Logout01Icon,
+  Notification01Icon,
+  Package01Icon,
+  UserIcon,
+} from "@hugeicons/core-free-icons";
 
 export function AccountMenu() {
   const { isSignedIn, user, signOut } = useAccountSession();
@@ -30,7 +33,7 @@ export function AccountMenu() {
         <ul className={styles.links}>
           <li>
             <button type="button" className={styles.item} disabled>
-              <img src={userIcon} alt="" /> Mi perfil
+              <Icon icon={UserIcon} size={22} /> Mi perfil
             </button>
           </li>
           <li>
@@ -40,23 +43,23 @@ export function AccountMenu() {
                 isActive ? `${styles.item} ${styles.active}` : styles.item
               }
             >
-              <img src={boxIcon} alt="" /> Mis pedidos
+              <Icon icon={Package01Icon} size={20} /> Mis pedidos
             </NavLink>
           </li>
           <li className={styles.divider}>
             <button type="button" className={styles.item} disabled>
-              <img src={lockIcon} alt="" /> Cambiar contraseña
+              <Icon icon={LockPasswordIcon} size={20} /> Cambiar contraseña
             </button>
           </li>
           <li>
             <button type="button" className={styles.item} disabled>
-              <img src={bellIcon} alt="" /> Notificaciones
+              <Icon icon={Notification01Icon} size={20} /> Notificaciones
             </button>
           </li>
           {isSignedIn && (
             <li className={styles.divider}>
               <button type="button" className={styles.item} onClick={signOut}>
-                <img src={logOutIcon} alt="" /> Cerrar sesión
+                <Icon icon={Logout01Icon} size={20} /> Cerrar sesión
               </button>
             </li>
           )}

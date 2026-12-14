@@ -4,13 +4,16 @@ import { useAppSelector } from "../../app/hooks";
 import { selectCartCount } from "../../features/cart/cartSlice";
 import { useAccountSession } from "../../features/auth/useAccountSession";
 import { SearchBar } from "../../features/catalog/SearchBar";
-import userIcon from "../../assets/icons/user.svg";
-import userSignedInIcon from "../../assets/icons/user-signed-in.svg";
-import boxIcon from "../../assets/icons/box.svg";
-import logOutIcon from "../../assets/icons/log-out.svg";
-import searchIcon from "../../assets/icons/search.svg";
-import cartIcon from "../../assets/icons/cart.svg";
 import styles from "./Header.module.css";
+import { Icon } from "../Icon";
+import {
+  Logout01Icon,
+  Package01Icon,
+  Search01Icon,
+  ShoppingCart01Icon,
+  UserCheck01Icon,
+  UserIcon,
+} from "@hugeicons/core-free-icons";
 
 const menu = [
   { label: "Inicio", to: "/" },
@@ -62,7 +65,7 @@ export function Header() {
                 aria-expanded={isAccountOpen}
                 onClick={() => setIsAccountOpen(!isAccountOpen)}
               >
-                <img src={userSignedInIcon} alt="" />
+                <Icon icon={UserCheck01Icon} size={22} />
                 {user && <span className={styles.accountName}>{user.name}</span>}
               </button>
               {isAccountOpen && (
@@ -78,7 +81,7 @@ export function Header() {
                     className={styles.item}
                     onClick={() => setIsAccountOpen(false)}
                   >
-                    <img src={boxIcon} alt="" /> Mis pedidos
+                    <Icon icon={Package01Icon} size={20} /> Mis pedidos
                   </Link>
                   <button
                     type="button"
@@ -88,14 +91,14 @@ export function Header() {
                       signOut();
                     }}
                   >
-                    <img src={logOutIcon} alt="" /> Cerrar sesión
+                    <Icon icon={Logout01Icon} size={20} /> Cerrar sesión
                   </button>
                 </div>
               )}
             </div>
           ) : (
             <NavLink to="/login" aria-label="Iniciar sesión">
-              <img src={userIcon} alt="" />
+              <Icon icon={UserIcon} size={22} />
             </NavLink>
           )}
           <button
@@ -105,10 +108,10 @@ export function Header() {
             className={isSearchOpen ? styles.searchActive : undefined}
             onClick={() => setIsSearchOpen(!isSearchOpen)}
           >
-            <img src={searchIcon} alt="" />
+            <Icon icon={Search01Icon} size={22} />
           </button>
           <Link to="/cart" aria-label="Carrito" className={styles.cart}>
-            <img src={cartIcon} alt="" />
+            <Icon icon={ShoppingCart01Icon} size={22} />
             {cartCount > 0 && <span className={styles.badge}>{cartCount}</span>}
           </Link>
         </div>

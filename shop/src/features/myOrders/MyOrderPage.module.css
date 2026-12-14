@@ -192,8 +192,9 @@
 }
 
 .placeholderIcon {
-  padding: 0.75rem;
-  object-fit: contain;
+  display: grid;
+  place-items: center;
+  color: var(--color-muted);
 }
 
 .cellLabel {

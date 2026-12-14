@@ -1,13 +1,12 @@
 import { skipToken } from "@reduxjs/toolkit/query";
 import { Link, useParams } from "react-router";
-import boxIcon from "../../assets/icons/box.svg";
-import truckIcon from "../../assets/icons/truck.svg";
-import userIcon from "../../assets/icons/user.svg";
 import { AccountMenu } from "../../components/layout/AccountMenu";
 import { formatEuro, priceWithTax } from "../../lib/money";
 import { useGetMyOrderQuery } from "./myOrdersApi";
 import { orderDateFormatter, orderStatusLabels } from "./orderPresentation";
 import styles from "./MyOrderPage.module.css";
+import { Icon } from "../../components/Icon";
+import { Package01Icon, ShippingTruck01Icon, UserIcon } from "@hugeicons/core-free-icons";
 
 export function MyOrderPage() {
   const { orderId } = useParams();
@@ -56,7 +55,7 @@ export function MyOrderPage() {
             <div className={styles.columns}>
               <section className={styles.panel} aria-labelledby="order-products-title">
                 <h2 id="order-products-title">
-                  <img src={boxIcon} alt="" /> Productos del pedido
+                  <Icon icon={Package01Icon} size={20} /> Productos del pedido
                 </h2>
                 <table className={styles.lines} role="table" aria-labelledby="order-products-title">
                   <thead className={styles.lineHead} role="rowgroup">
@@ -74,13 +73,19 @@ export function MyOrderPage() {
                       <tr key={line.id} role="row">
                         <th className={styles.productName} scope="row" role="rowheader">
                           <div className={styles.product}>
-                            <img
-                              className={line.imageUrl ? styles.thumbnail : styles.placeholderIcon}
-                              src={line.imageUrl ?? boxIcon}
-                              alt={line.imageUrl ? `Foto de ${line.productName}` : ""}
-                              width={56}
-                              height={56}
-                            />
+                            {line.imageUrl ? (
+                              <img
+                                className={styles.thumbnail}
+                                src={line.imageUrl}
+                                alt={`Foto de ${line.productName}`}
+                                width={56}
+                                height={56}
+                              />
+                            ) : (
+                              <span className={styles.placeholderIcon}>
+                                <Icon icon={Package01Icon} size={28} strokeWidth={1.25} />
+                              </span>
+                            )}
                             <span>{line.productName}</span>
                           </div>
                         </th>
@@ -133,7 +138,7 @@ export function MyOrderPage() {
               <div className={styles.sidePanels}>
                 <section className={styles.panel} aria-labelledby="order-customer-title">
                   <h2 id="order-customer-title">
-                    <img src={userIcon} alt="" /> Cliente
+                    <Icon icon={UserIcon} size={22} /> Cliente
                   </h2>
                   <dl className={styles.address}>
                     <dt>Nombre</dt>
@@ -146,7 +151,7 @@ export function MyOrderPage() {
                 </section>
                 <section className={styles.panel} aria-labelledby="order-address-title">
                   <h2 id="order-address-title">
-                    <img src={truckIcon} alt="" /> Dirección de entrega
+                    <Icon icon={ShippingTruck01Icon} size={22} /> Dirección de entrega
                   </h2>
                   <dl className={styles.address}>
                     <dt>Recibe</dt>
@@ -166,7 +171,7 @@ export function MyOrderPage() {
                 </section>
                 <section className={styles.panel} aria-labelledby="order-status-title">
                   <h2 id="order-status-title">
-                    <img src={truckIcon} alt="" /> Estado del pedido
+                    <Icon icon={ShippingTruck01Icon} size={22} /> Estado del pedido
                   </h2>
                   <dl className={styles.address}>
                     <dt>Estado actual</dt>

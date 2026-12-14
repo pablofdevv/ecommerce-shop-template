@@ -1,5 +1,4 @@
 import styles from "./CartPage.module.css";
-import trashCan from "../../assets/icons/trash-can.svg";
 import { useAppDispatch, useAppSelector } from "../../app/hooks";
 import { formatEuro, priceWithTax } from "../../lib/money";
 import { useGetShippingCostQuery } from "./cartApi";
@@ -8,6 +7,8 @@ import { useEffect, useState, type ChangeEvent } from "react";
 import { useNavigate } from "react-router";
 import { HeaderBreadcrumb } from "../../components/layout/Header-BreadCrumb";
 import { Features } from "../../components/layout/Features";
+import { Icon } from "../../components/Icon";
+import { Delete02Icon } from "@hugeicons/core-free-icons";
 
 const breadcrumbs = [{ label: "Inicio", to: "/" }, { label: "Carrito" }];
 export function CartPage() {
@@ -55,7 +56,7 @@ export function CartPage() {
                   title={`Quitar ${line.productName}`}
                   onClick={() => dispatch(itemRemoved(line.productId))}
                 >
-                  <img src={trashCan} alt="" />
+                  <Icon icon={Delete02Icon} size={20} />
                 </button>
               </section>
             ))}

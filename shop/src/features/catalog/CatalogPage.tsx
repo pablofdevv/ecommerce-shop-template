@@ -8,7 +8,8 @@ import { useState } from "react";
 import { useSearchParams } from "react-router";
 import { type ProductSort } from "./product";
 import { CategoryFilterModal } from "./CategoryFilterModal";
-import filtersIcon from "../../assets/icons/filters.svg";
+import { Icon } from "../../components/Icon";
+import { FilterHorizontalIcon } from "@hugeicons/core-free-icons";
 
 const PAGE_SIZE = 16;
 
@@ -64,7 +65,7 @@ export function CatalogPage() {
           className={pageStyles.filterButton}
           onClick={() => setIsFilterOpen(true)}
         >
-          <img src={filtersIcon} alt="" />
+          <Icon icon={FilterHorizontalIcon} size={20} />
           Filtros
           {selectedIds.length > 0 && <span className={pageStyles.badge}>{selectedIds.length}</span>}
         </button>

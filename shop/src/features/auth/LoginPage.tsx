@@ -6,10 +6,9 @@ import { z } from "zod";
 import { useAppDispatch, useAppSelector } from "../../app/hooks";
 import { useLoginMutation } from "./authApi";
 import { loggedIn } from "./authSlice";
-import truckIcon from "../../assets/icons/truck.svg";
-import heartIcon from "../../assets/icons/heart.svg";
-import boxIcon from "../../assets/icons/box.svg";
 import styles from "./LoginPage.module.css";
+import { Icon } from "../../components/Icon";
+import { FavouriteIcon, Package01Icon, ShippingTruck01Icon } from "@hugeicons/core-free-icons";
 
 const loginSchema = z.object({
   // First removes the spaces around the email, then checks it
@@ -118,7 +117,7 @@ export function LoginPage() {
         <ul className={styles.benefits}>
           <li>
             <span className={styles.icon}>
-              <img src={truckIcon} alt="" />
+              <Icon icon={ShippingTruck01Icon} size={22} />
             </span>
             <div>
               <strong>Compra rápida y sencilla</strong>
@@ -127,7 +126,7 @@ export function LoginPage() {
           </li>
           <li>
             <span className={styles.icon}>
-              <img src={heartIcon} alt="" />
+              <Icon icon={FavouriteIcon} size={22} />
             </span>
             <div>
               <strong>Experiencia personalizada</strong>
@@ -136,7 +135,7 @@ export function LoginPage() {
           </li>
           <li>
             <span className={styles.icon}>
-              <img src={boxIcon} alt="" />
+              <Icon icon={Package01Icon} size={20} />
             </span>
             <div>
               <strong>Ofertas exclusivas</strong>

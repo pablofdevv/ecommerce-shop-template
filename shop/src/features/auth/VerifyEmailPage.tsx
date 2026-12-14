@@ -4,8 +4,9 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useResendVerificationMutation, useVerifyEmailMutation } from "./authApi";
-import mailIcon from "../../assets/icons/mail.svg";
 import styles from "./VerifyEmailPage.module.css";
+import { Icon } from "../../components/Icon";
+import { Mail01Icon } from "@hugeicons/core-free-icons";
 
 const EXPIRED_MESSAGE = "El enlace ha caducado";
 
@@ -90,7 +91,7 @@ export function VerifyEmailPage() {
 
       <div className={`${styles.panel} ${styles.done}`}>
         <span className={styles.doneIcon}>
-          <img src={mailIcon} alt="" />
+          <Icon icon={Mail01Icon} size={22} />
         </span>
         <h1>{title}</h1>
         {message && (
