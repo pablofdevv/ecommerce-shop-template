@@ -25,7 +25,7 @@
 
 ## Arc UI
 
-`shop/src/components/arc/` contains the free components `toast`, `skeleton`, `empty-state`, `drawer` and `number-field`, the motion tokens
+`shop/src/components/arc/` contains the free components `toast`, `skeleton`, `empty-state`, `drawer`, `number-field` and `card`, the motion tokens
 and the foundation tokens from [Arc UI](https://uiarc.dev), used under the MIT licence (see https://uiarc.dev/license).
 Lucide icons were replaced by Hugeicons. Only free items are used; Arc Pro items are not included.
 

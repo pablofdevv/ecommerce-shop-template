@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { useAppDispatch, useAppSelector } from "../../app/hooks";
+import { Card } from "../../components/arc/card/card";
 import { announceAdded } from "../../lib/addedToast";
 import { getAddToCartError, itemAdded, toCartItem } from "../cart/cartSlice";
 import type { Product } from "./product";
@@ -17,36 +18,31 @@ export function ProductCard({ product, price }: ProductCardProps) {
   const isSoldOut = stock === 0;
   const cartItem = toCartItem(product, 1, stock);
   const cannotAdd = isSoldOut || getAddToCartError(cartItems, cartItem) !== null;
+  // Only say something about stock when it matters
+  const status = isSoldOut ? "Agotado" : stock <= 5 ? `Quedan ${stock}` : undefined;
 
   return (
-    <article className={styles.card}>
-      <Link to={`/products/${id}`} className={styles.frame}>
-        {imgURL ? (
+    <Card
+      title={title}
+      headingLevel="h2"
+      description={description}
+      media={
+        imgURL ? (
           <img className={styles.image} src={imgURL} alt={title} />
         ) : (
           <div className={styles.imageEmpty}>No existe imagen</div>
-        )}
-      </Link>
-
-      <h2 className={styles.title}>{title}</h2>
-      <p className={styles.price}>
-        {price} <span className={styles.vat}>IVA incl.</span>
-      </p>
-      <p className={styles.description}>{description}</p>
-
-      {(isSoldOut || stock <= 5) && (
-        <p className={isSoldOut ? styles.soldOut : styles.low}>
-          {isSoldOut ? "Agotado" : `Quedan ${stock}`}
-        </p>
-      )}
-
-      <div className={styles.actions}>
-        <Link to={`/products/${id}`} className={styles.primary}>
-          Ver producto
-        </Link>
+        )
+      }
+      meta={
+        <>
+          {price} <span className={styles.vat}>IVA incl.</span>
+        </>
+      }
+      status={status}
+      action={
         <button
           type="button"
-          className={styles.secondary}
+          className={styles.add}
           disabled={cannotAdd}
           onClick={() => {
             dispatch(itemAdded(cartItem));
@@ -55,7 +51,12 @@ export function ProductCard({ product, price }: ProductCardProps) {
         >
           Añadir
         </button>
-      </div>
-    </article>
+      }
+      details={
+        <Link to={`/products/${id}`} className={styles.more}>
+          Ver producto
+        </Link>
+      }
+    />
   );
 }

@@ -1,41 +1,12 @@
 @import "../../styles/breakpoints.css";
 
-.card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 12px 12px 16px;
-  border-radius: var(--radius-card);
-  text-align: center;
-  transition: background-color 0.2s ease;
-}
-
-/* No lines around the card: a soft background shows which one you are on */
-.card:hover,
-.card:focus-within {
-  background: var(--color-soft);
-}
-
-/* The photo, with no frame around it */
-.frame {
-  display: block;
-  width: 100%;
-}
-
-/* contain: the whole product is always visible, nothing is cropped */
+/* The card itself is the Arc UI card (components/arc/card). Only what goes inside it lives here. */
 .image {
+  display: block;
   width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: contain;
-  border-radius: 4px;
   background: #ffffff;
-  transition: transform 0.3s ease;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .card:hover .image {
-    transform: translateY(-4px);
-  }
 }
 
 .imageEmpty {
@@ -43,93 +14,40 @@
   width: 100%;
   aspect-ratio: 1 / 1;
   place-items: center;
-  border-radius: 4px;
   color: var(--color-muted);
-}
-
-.title {
-  margin-top: 12px;
-  font-size: 1rem;
-  line-height: 1.15;
-}
-
-.price {
-  margin-top: 4px;
-  font-size: 0.875rem;
-  font-weight: 500;
-}
-
-.description {
-  display: -webkit-box;
-  max-width: 30ch;
-  margin-top: 8px;
-  overflow: hidden;
-  color: var(--color-muted);
-  font-size: 0.875rem;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  min-height: 3em;
 }
 
 .vat {
   color: var(--color-muted);
-  font-family: var(--font-body);
-  font-size: 0.75rem;
   font-weight: 400;
 }
 
-.low,
-.soldOut {
-  margin: 16px 0 0;
-  color: var(--color-muted);
-  font-size: 0.875rem;
-}
-
-.soldOut {
-  color: var(--color-error);
-}
-
-.actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: auto;
-  padding-top: 16px;
-}
-
-.primary,
-.secondary {
+.add {
   padding: 8px 16px;
   border: 0;
   border-radius: var(--radius-control);
+  background: var(--color-primary);
+  color: #ffffff;
   font: inherit;
   font-size: 0.875rem;
   font-weight: 500;
   cursor: pointer;
 }
 
-.primary {
-  background: var(--color-primary);
-  color: #ffffff;
-}
-
-.primary:hover {
+.add:hover:not(:disabled) {
   opacity: 0.85;
 }
 
-.secondary {
-  background: none;
-  color: var(--color-muted);
-}
-
-.secondary:hover:not(:disabled) {
-  color: var(--color-text);
-}
-
-.secondary:disabled {
+.add:disabled {
   cursor: not-allowed;
   opacity: 0.45;
+}
+
+.more {
+  color: var(--color-text);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-underline-offset: 3px;
 }
 
 .cardContainer {

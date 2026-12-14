@@ -438,19 +438,21 @@ describe("Catalog product cards", () => {
 
     // Entonces
     const [stoolCard, chairCard] = screen.getAllByRole("article");
-    expect(within(stoolCard).getByText("Agotado")).toBeInTheDocument();
-    expect(within(chairCard).queryByText("Agotado")).not.toBeInTheDocument();
+    expect(within(stoolCard).getByRole("status")).toHaveTextContent("Agotado");
+    expect(within(chairCard).queryByRole("status")).not.toBeInTheDocument();
   });
 
-  it("Scenario: Open a product from the catalog", () => {
+  it("Scenario: Open a product from the catalog", async () => {
     // Dado
+    const user = userEvent.setup();
     mockProducts(createProducts(1));
-
-    // Cuando
     renderWithProviders(<CatalogPage />);
 
+    // Cuando: the card opens a quick look, and from there the full product page
+    await user.click(screen.getByRole("button", { name: "Producto 1" }));
+
     // Entonces
-    expect(screen.getByRole("link", { name: /Producto 1/ })).toHaveAttribute(
+    expect(await screen.findByRole("link", { name: "Ver producto" })).toHaveAttribute(
       "href",
       "/products/id-1",
     );
